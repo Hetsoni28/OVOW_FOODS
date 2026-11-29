@@ -6,7 +6,21 @@ const STEP_LABELS = ["Details", "Summary", "Pay", "Done"];
 
 export function ProgressBar({ step }: { step: number }) {
   return (
-    <div className="flex items-center justify-center mb-10 select-none">
+    <>
+    {/* Phones: slim progress header */}
+    <div className="md:hidden mb-4 px-1" aria-label={`Step ${step} of ${STEP_LABELS.length}: ${STEP_LABELS[step - 1]}`}>
+      <div className="flex items-baseline justify-between">
+        <p className="font-serif text-lg text-[#0B2118]">{STEP_LABELS[step - 1]}</p>
+        <p className="text-xs font-semibold text-primary/70">Step {step} of {STEP_LABELS.length}</p>
+      </div>
+      <div className="mt-2 grid grid-cols-4 gap-1.5" aria-hidden="true">
+        {STEP_LABELS.map((l, i) => (
+          <span key={l} className={`h-1.5 rounded-full transition-colors duration-500 ${i < step ? "bg-[#C9A24A]" : "bg-primary/10"}`} />
+        ))}
+      </div>
+    </div>
+
+    <div className="hidden md:flex items-center justify-center mb-10 select-none">
       {STEP_LABELS.map((label, i) => {
         const n = i + 1;
         const done = step > n;
@@ -44,5 +58,6 @@ export function ProgressBar({ step }: { step: number }) {
         );
       })}
     </div>
+    </>
   );
 }

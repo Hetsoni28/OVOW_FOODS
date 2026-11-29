@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
     '10.0.*',
   ],
   images: {
+    // Sanity photos are resized by Sanity's CDN, not the Next.js server (see lib/imageLoader.ts)
+    loader: 'custom',
+    loaderFile: './lib/imageLoader.ts',
     // Serve modern formats (WebP/AVIF) for 30-50% smaller image files
     formats: ['image/avif', 'image/webp'],
     // Optimize Sanity CDN images automatically

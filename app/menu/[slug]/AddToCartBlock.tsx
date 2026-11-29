@@ -254,7 +254,7 @@ export function AddToCartBlock({ product }: { product: Product }) {
             </div>
 
             {/* Price */}
-            <span className={`text-base font-serif font-bold flex-shrink-0 ${wantsRaita ? "text-green-600" : "text-primary/70"}`}>
+            <span className={`text-base font-serif font-bold flex-shrink-0 ${wantsRaita ? "text-[#14532D]" : "text-primary/70"}`}>
               ₹0
             </span>
           </button>
@@ -338,7 +338,7 @@ export function AddToCartBlock({ product }: { product: Product }) {
                     : 'border border-primary/15 bg-white group-hover:border-[#C9A24A]/30'
                 }`}>
                   <span className={`font-serif text-base font-black tracking-wide ${
-                    isSelected ? 'text-white' : 'text-primary/70'
+                    isSelected ? 'text-[#0B2118]' : 'text-primary/70'
                   }`}>
                     +₹{extra.price}
                   </span>
@@ -388,7 +388,7 @@ export function AddToCartBlock({ product }: { product: Product }) {
                 </div>
                 <div className="flex items-baseline gap-1">
                   <span className="text-[9px] font-bold uppercase tracking-widest text-primary/70">Extras Total</span>
-                  <span className="font-serif text-lg font-black text-[#C9A24A]">+₹{extrasTotal}</span>
+                  <span className="font-serif text-lg font-black text-[#7D6020]">+₹{extrasTotal}</span>
                 </div>
               </div>
             </motion.div>
@@ -398,10 +398,11 @@ export function AddToCartBlock({ product }: { product: Product }) {
 
 
       {/* ── QUANTITY + ADD BUTTON ─── */}
-      <div className="flex flex-col sm:flex-row items-center gap-4 lg:gap-5">
+      {/* Phones: sticky order bar above the bottom navigation; desktop: inline */}
+      <div className="fixed inset-x-3 bottom-[80px] z-40 flex items-center gap-3 rounded-2xl border border-primary/10 bg-white/95 p-2.5 shadow-[0_10px_30px_rgba(11,33,24,0.18)] backdrop-blur-md md:static md:z-auto md:flex-row md:gap-4 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none lg:gap-5">
 
         {/* Quantity Selector */}
-        <div className="flex items-center gap-6 bg-white/60 backdrop-blur-md px-6 py-3 rounded-none border border-primary/10 shadow-sm w-full sm:w-auto justify-between sm:justify-start">
+        <div className="flex shrink-0 items-center gap-1 md:gap-6 bg-[#F8F4EA] md:bg-white/60 md:backdrop-blur-md px-1 md:px-6 py-1 md:py-3 rounded-xl md:rounded-none border border-primary/10 shadow-sm">
           <motion.button
             whileTap={{ scale: 0.9 }}
             onClick={handleDecrease}
@@ -444,7 +445,7 @@ export function AddToCartBlock({ product }: { product: Product }) {
           onClick={handleAdd}
           disabled={added}
           suppressHydrationWarning
-          className={`group relative overflow-hidden flex-1 w-full flex items-center justify-between px-8 py-4 rounded-none transition-all duration-500 shadow-xl ${
+          className={`group relative overflow-hidden flex-1 min-w-0 flex items-center justify-between px-4 md:px-8 py-3.5 md:py-4 rounded-xl md:rounded-none transition-all duration-500 shadow-xl ${
             added
               ? "bg-[#25D366] shadow-[#25D366]/30 text-white"
               : "bg-[#C9A24A] shadow-[#C9A24A]/20 text-[#0B2118] hover:bg-[#0B2118] hover:text-white hover:shadow-[#0B2118]/20"
@@ -472,7 +473,7 @@ export function AddToCartBlock({ product }: { product: Product }) {
               )}
             </AnimatePresence>
             <span className="text-[11px] font-bold uppercase tracking-[0.2em]">
-              {added ? "Added to Cart" : "Add to Order"}
+              {added ? <>Added<span className="hidden md:inline"> to Cart</span></> : <>Add<span className="hidden md:inline"> to Order</span></>}
             </span>
           </div>
 

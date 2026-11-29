@@ -58,8 +58,8 @@ export function CheckoutStepDetails({ details, errors, onChange, onScheduleReset
   const isLater = details.scheduleType === "later";
 
   return (
-    <div className="bg-white p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-primary/5">
-      <div className="mb-10">
+    <div className="bg-white p-5 md:p-12 rounded-2xl md:rounded-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-primary/5">
+      <div className="mb-6 md:mb-10">
         <h2 className="font-serif text-3xl md:text-4xl text-primary mb-3">Delivery Details</h2>
         <p className="text-primary/70 text-sm">Please provide your details so we can deliver your order.</p>
       </div>
@@ -242,7 +242,7 @@ export function CheckoutStepDetails({ details, errors, onChange, onScheduleReset
         <button suppressHydrationWarning
           type="button"
           onClick={onNext}
-          className="w-full flex items-center justify-between bg-[#C9A24A] text-[#0B2118] px-8 py-5 group hover:bg-[#0B2118] hover:text-white transition-all hover:shadow-xl hover:shadow-[#0B2118]/20 hover:-translate-y-0.5 mt-2"
+          className="fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-40 rounded-2xl shadow-[0_10px_30px_rgba(11,33,24,0.25)] md:static md:inset-auto md:rounded-none md:shadow-none flex md:w-full items-center justify-between bg-[#C9A24A] text-[#0B2118] px-6 md:px-8 py-4 md:py-5 group hover:bg-[#0B2118] hover:text-white transition-all md:hover:shadow-xl md:hover:-translate-y-0.5 md:mt-2"
         >
           <span className="text-xs font-bold uppercase tracking-[0.2em]">Continue to Payment</span>
           <IconCheckCircle size={20} className="group-hover:scale-110 transition-transform text-white" />

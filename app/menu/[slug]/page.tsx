@@ -161,24 +161,32 @@ export default async function Product({
   ]);
 
   return (
-    <div className="min-h-screen bg-[#F8F4EA] pt-24 pb-20">
+    <div className="min-h-screen bg-[#F8F4EA] pt-[72px] pb-48 md:pt-24 md:pb-20">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd([productSchema, breadcrumbSchema])} />
       <ScrollToTop />
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         
         {/* Back button */}
-        <Link 
+        <Link
           href="/menu"
-          className="inline-flex items-center gap-2 text-primary/70 hover:text-primary transition-colors text-xs font-bold uppercase tracking-widest mb-8"
+          className="hidden md:inline-flex items-center gap-2 text-primary/70 hover:text-primary transition-colors text-xs font-bold uppercase tracking-widest mb-8"
         >
           <IconArrowLeft size={16} />
           Back to Menu
         </Link>
 
-        <div className="grid md:grid-cols-2 gap-12 lg:gap-20">
-          {/* Left: Video & Badges */}
-          <div className="relative">
-            <div className="relative aspect-[3/4] md:aspect-[4/5] bg-primary/5 overflow-hidden">
+        <div className="grid md:grid-cols-2 gap-0 md:gap-12 lg:gap-20">
+          {/* Left: Video & Badges — edge-to-edge photo on phones */}
+          <div className="relative -mx-4 md:mx-0">
+            {/* Phone: floating back button over the photo */}
+            <Link
+              href="/menu"
+              aria-label="Back to menu"
+              className="md:hidden absolute left-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#0B2118] shadow-lg"
+            >
+              <IconArrowLeft size={20} />
+            </Link>
+            <div className="relative aspect-[4/3] md:aspect-[4/5] bg-primary/5 overflow-hidden">
               {mainDisplayVideo ? (
                 <LazyVideo
                   src={mainDisplayVideo}
@@ -205,7 +213,7 @@ export default async function Product({
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
 
               {/* Badges Container */}
-              <div className="absolute top-6 left-6 flex flex-col gap-3">
+              <div className="absolute top-4 right-4 md:top-6 md:right-auto md:left-6 flex flex-col items-end md:items-start gap-2 md:gap-3">
                 {isSoldOut && (
                   <span className="bg-black/90 text-white px-4 py-2 text-[10px] uppercase tracking-[0.2em] font-bold shadow-xl backdrop-blur-sm">
                     Sold Out
@@ -235,7 +243,7 @@ export default async function Product({
               
               {/* Veg Badge Bottom Right */}
               {product.vegetarian && (
-                <div className="absolute bottom-6 right-6 w-8 h-8 bg-white rounded-md shadow-lg flex items-center justify-center pointer-events-none">
+                <div className="hidden md:flex absolute bottom-6 right-6 w-8 h-8 bg-white rounded-md shadow-lg items-center justify-center pointer-events-none">
                   <div className="w-3.5 h-3.5 rounded-full bg-green-600 border-2 border-white ring-1 ring-green-600" />
                 </div>
               )}

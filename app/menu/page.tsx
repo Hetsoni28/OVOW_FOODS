@@ -43,7 +43,7 @@ export default async function Menu() {
         dangerouslySetInnerHTML={jsonLd([menuSchema, breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Menu", path: "/menu" }])])}
       />
       {/* ── Cinematic Hero Banner ── */}
-      <section className="relative min-h-[45vh] md:min-h-[55vh] flex flex-col pt-[130px] md:pt-[160px] pb-12 overflow-hidden bg-[#0B2118]">
+      <section className="relative md:min-h-[55vh] flex flex-col pt-[92px] md:pt-[160px] pb-4 md:pb-12 overflow-hidden bg-[#0B2118]">
         {/* Layer 1: Static image fallback */}
         <Image
           src="/images/hero-poster.jpg"
@@ -85,7 +85,7 @@ export default async function Menu() {
         <div className="absolute left-8 md:left-16 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[#C9A24A]/40 to-transparent" />
 
         {/* Hero Content */}
-        <div className="relative z-10 container-x pb-8 w-full">
+        <div className="relative z-10 container-x pb-4 md:pb-8 w-full">
           <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.05] mb-4">
             <span className="block font-sans text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] text-[#C9A24A] mb-3">
               ✦ Pure Vegetarian Menu · Ahmedabad
@@ -93,10 +93,10 @@ export default async function Menu() {
             The OVOW<br />
             <span className="text-[#C9A24A]">Menu.</span>
           </h1>
-          <p className="text-white/60 text-sm md:text-base max-w-md leading-relaxed">
+          <p className="hidden md:block text-white/60 text-sm md:text-base max-w-md leading-relaxed">
             Curated cravings, crafted with love. Every dish tells a story.
           </p>
-          <div className="mt-6">
+          <div className="mt-3 md:mt-6">
             <DownloadMenuButton products={products} />
           </div>
         </div>
@@ -106,7 +106,7 @@ export default async function Menu() {
       </section>
 
       {/* ── Menu Content ── */}
-      <div className="container-x pb-24 md:pb-12">
+      <div className="container-x pb-0 md:pb-12">
         <MenuClient products={products} categories={categories} />
       </div>
     </div>

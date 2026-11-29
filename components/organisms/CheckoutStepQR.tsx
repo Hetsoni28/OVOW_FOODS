@@ -69,8 +69,8 @@ export function CheckoutStepQR({ orderId, cartTotal, upiUri, cart, onConfirmPaym
   };
 
   return (
-    <motion.div variants={pageAnim} initial="hidden" animate="visible" exit="exit" className="bg-white p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-primary/5">
-      <motion.div variants={childAnim} className="mb-10 flex items-center justify-between">
+    <motion.div variants={pageAnim} initial="hidden" animate="visible" exit="exit" className="bg-white p-5 md:p-12 rounded-2xl md:rounded-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-primary/5">
+      <motion.div variants={childAnim} className="mb-6 md:mb-10 flex items-center justify-between">
         <div>
           <h2 className="font-serif text-3xl md:text-4xl text-primary mb-2">Scan &amp; Pay</h2>
           <p className="text-primary/70 text-sm">Works with PhonePe, GPay, Paytm, BHIM &amp; all UPI apps</p>
@@ -81,11 +81,11 @@ export function CheckoutStepQR({ orderId, cartTotal, upiUri, cart, onConfirmPaym
       </motion.div>
 
       <div className="grid lg:grid-cols-2 gap-12 items-start">
-        <div className="space-y-6 lg:order-2">
+        <div className="order-2 space-y-6 lg:order-2">
           <CheckoutOrderSummary cart={cart} cartTotal={cartTotal} />
         </div>
 
-        <motion.div variants={childAnim} className="lg:order-1 space-y-4">
+        <motion.div variants={childAnim} className="order-1 lg:order-1 space-y-4">
 
           {/* QR Card */}
           <div className="bg-primary/5 p-6 flex flex-col items-center border border-primary/10 relative overflow-hidden">
@@ -227,18 +227,18 @@ export function CheckoutStepQR({ orderId, cartTotal, upiUri, cart, onConfirmPaym
           </div>
 
           {/* Action Buttons */}
-          <div className="flex gap-4 pt-2">
+          <div className="fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-40 flex gap-2 rounded-2xl border border-primary/10 bg-white/95 p-2 shadow-[0_10px_30px_rgba(11,33,24,0.25)] backdrop-blur-md md:static md:inset-auto md:gap-4 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:pt-2 md:shadow-none md:backdrop-blur-none">
             <a
               href={upiUri}
               onClick={() => setUpiLaunched(true)}
-              className="flex-1 flex flex-col items-center justify-center bg-white border-2 border-primary text-primary py-3 px-2 text-xs font-bold tracking-wider hover:bg-primary hover:text-white transition-colors text-center"
+              className="flex-1 flex flex-col items-center justify-center rounded-xl md:rounded-none bg-white border-2 border-primary text-primary min-h-[48px] py-3 px-2 text-xs font-bold tracking-wider hover:bg-primary hover:text-white transition-colors text-center"
             >
               <span>1. Open UPI App</span>
             </a>
             <button suppressHydrationWarning
               onClick={handleConfirm}
               aria-disabled={!utrValid}
-              className={`flex-1 flex flex-col items-center justify-center py-3 px-2 text-xs font-bold tracking-wider transition-colors shadow-lg shadow-[#0B2118]/20 ${
+              className={`flex-1 flex flex-col items-center justify-center rounded-xl md:rounded-none min-h-[48px] py-3 px-2 text-xs font-bold tracking-wider transition-colors shadow-lg shadow-[#0B2118]/20 ${
                 utrValid ? "bg-[#C9A24A] text-[#0B2118] hover:bg-[#0B2118] hover:text-white" : "bg-[#C9A24A]/50 text-[#0B2118]/70 cursor-not-allowed"
               }`}
             >

@@ -172,8 +172,8 @@ export function CheckoutClient() {
   if (items.length === 0 && step === 1) return <CheckoutEmptyState />;
 
   return (
-    <div className="min-h-screen bg-[#F9F6F0] pt-24 pb-32">
-      <div className="max-w-5xl mx-auto px-4 md:px-8">
+    <div className="min-h-screen bg-[#F9F6F0] pt-[84px] pb-32 md:pt-24">
+      <div className="max-w-5xl mx-auto px-3 md:px-8">
         <ProgressBar step={step} />
         
         <AnimatePresence mode="wait">

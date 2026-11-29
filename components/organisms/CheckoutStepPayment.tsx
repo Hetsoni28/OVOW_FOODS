@@ -18,8 +18,8 @@ interface CheckoutStepPaymentProps {
 
 export function CheckoutStepPayment({ paymentMethod, setPaymentMethod, cart, cartTotal, handleSendWhatsApp, onBack }: CheckoutStepPaymentProps) {
   return (
-    <motion.div variants={pageAnim} initial="hidden" animate="visible" exit="exit" className="bg-white p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-primary/5">
-      <motion.div variants={childAnim} className="mb-10 flex items-center justify-between">
+    <motion.div variants={pageAnim} initial="hidden" animate="visible" exit="exit" className="bg-white p-5 md:p-12 rounded-2xl md:rounded-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-primary/5">
+      <motion.div variants={childAnim} className="mb-6 md:mb-10 flex items-center justify-between">
         <div>
           <h2 className="font-serif text-3xl md:text-4xl text-primary mb-3">Order Summary</h2>
           <p className="text-primary/70 text-sm">Review your items and choose payment method.</p>
@@ -79,10 +79,10 @@ export function CheckoutStepPayment({ paymentMethod, setPaymentMethod, cart, car
           <div className="pt-4">
             <button suppressHydrationWarning
               onClick={() => handleSendWhatsApp(paymentMethod === "cod")}
-              className="w-full flex items-center justify-between bg-[#C9A24A] text-[#0B2118] px-8 py-5 group hover:bg-[#0B2118] hover:text-white transition-all hover:shadow-xl hover:shadow-[#0B2118]/20 hover:-translate-y-1"
+              className="fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-40 rounded-2xl shadow-[0_10px_30px_rgba(11,33,24,0.25)] md:static md:inset-auto md:rounded-none md:shadow-none flex md:w-full items-center justify-between bg-[#C9A24A] text-[#0B2118] px-6 md:px-8 py-4 md:py-5 group hover:bg-[#0B2118] hover:text-white transition-all md:hover:shadow-xl md:hover:-translate-y-1"
             >
               <span className="text-xs font-bold uppercase tracking-[0.2em]">{paymentMethod === "cod" ? "Place Order on WhatsApp" : "Proceed to QR Code"}</span>
-              <IconArrowRight size={20} className="group-hover:translate-x-2 transition-transform text-[#C9A24A]" />
+              <IconArrowRight size={20} className="group-hover:translate-x-2 transition-transform" />
             </button>
             <div className="flex items-center justify-center gap-2 mt-4 text-[10px] uppercase tracking-widest text-primary/70 font-bold">
               <IconShieldCheck size={14} /> Secure Checkout Process

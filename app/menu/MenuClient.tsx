@@ -6,6 +6,7 @@ import { ProductCard } from "@/components/molecules/ProductCard";
 import { SmartSearchBar } from "@/components/molecules/SmartSearchBar";
 import { MenuFilterBar } from "@/components/organisms/MenuFilterBar";
 import { MenuEmptyState } from "@/components/organisms/MenuEmptyState";
+import { MobileMenuView } from "@/components/organisms/MobileMenuView";
 import type { Product, Category } from "@/types";
 
 export function MenuClient({
@@ -136,7 +137,14 @@ export function MenuClient({
   }, [activeCategory, searchQuery]);
 
   return (
-    <div className="min-h-screen text-primary pb-20" id="menu-grid-top">
+    <>
+    {/* Phones: app-style list (search, category chips, ADD steppers) */}
+    <div className="md:hidden">
+      <MobileMenuView products={products} categories={sortedCategories} />
+    </div>
+
+    {/* Tablet & desktop: filter bar + grid */}
+    <div className="hidden md:block min-h-screen text-primary pb-20" id="menu-grid-top">
       <MenuFilterBar 
         categories={sortedCategories} 
         activeCategory={activeCategory} 
@@ -219,5 +227,6 @@ export function MenuClient({
         )}
       </div>
     </div>
+    </>
   );
 }

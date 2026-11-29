@@ -671,10 +671,14 @@ export function SmartAddressField({ value, onChange, error }: SmartAddressFieldP
           </div>
         )}
         {mode === "filled" && !locSuccess && (
-          <button type="button" onClick={() => { setMode("default"); setLocError(null); }}
-            className="absolute right-0 bottom-2 text-[9px] font-bold uppercase tracking-widest text-[#86671C] hover:opacity-70 transition-opacity">
-            Change
-          </button>
+          // Below the box (not over it) so it never covers the typed address or scrollbar
+          <div className="mt-1 flex justify-end">
+            <button type="button" onClick={() => { setMode("default"); setLocError(null); }}
+              aria-label="Change address — search or use my location"
+              className="px-2 py-1.5 text-[11px] font-bold uppercase tracking-widest text-[#86671C] hover:opacity-70 transition-opacity">
+              Change
+            </button>
+          </div>
         )}
       </div>
 

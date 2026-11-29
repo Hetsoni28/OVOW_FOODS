@@ -23,7 +23,7 @@ export function Breadcrumbs() {
   const isDarkHero = pathname === "/menu";
 
   return (
-    <div className={`w-full z-40 pt-[75px] md:pt-[90px] pointer-events-none ${isDarkHero ? "absolute top-0 left-0" : "relative pb-4"}`}>
+    <div className={`w-full z-40 pt-[75px] md:pt-[90px] pointer-events-none ${isDarkHero ? "absolute top-0 left-0 hidden md:block" : pathname.startsWith("/menu/") ? "relative pb-4 hidden md:block" : "relative pb-4"}`}>
       <div className="container-x w-full pointer-events-auto">
         <motion.nav aria-label="Breadcrumb" 
           initial={{ opacity: 0, y: -5 }}
