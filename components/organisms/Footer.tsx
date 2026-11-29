@@ -46,7 +46,7 @@ export function Footer() {
             <div className="hidden md:block w-px h-12 bg-tertiary"></div>
 
             {/* Location */}
-            <a href="https://maps.google.com/?q=OVOW+FOODS+Ahmedabad" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:opacity-80 transition-opacity max-w-[250px] text-left">
+            <a href={COMPANY_CONFIG.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:opacity-80 transition-opacity max-w-[250px] text-left">
               <div className="text-tertiary shrink-0">
                 <IconMapPin size={32} className="fill-tertiary text-primary" />
               </div>

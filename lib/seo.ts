@@ -91,7 +91,8 @@ export function restaurantJsonLd() {
       postalCode: "382481",
       addressCountry: "IN",
     },
-    geo: { "@type": "GeoCoordinates", latitude: 23.0525, longitude: 72.5337 },
+    geo: { "@type": "GeoCoordinates", latitude: COMPANY_CONFIG.geo.lat, longitude: COMPANY_CONFIG.geo.lng },
+    hasMap: COMPANY_CONFIG.mapsUrl,
     areaServed: { "@type": "City", name: "Ahmedabad" },
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
@@ -99,7 +100,7 @@ export function restaurantJsonLd() {
       opens: "11:00",
       closes: "04:00",
     },
-    sameAs: [COMPANY_CONFIG.instagram, COMPANY_CONFIG.facebook],
+    sameAs: [COMPANY_CONFIG.instagram, COMPANY_CONFIG.facebook, COMPANY_CONFIG.mapsUrl],
   };
 }
 

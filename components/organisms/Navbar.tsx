@@ -47,6 +47,8 @@ export function Navbar() {
     }
   }, [count, mounted]);
 
+  // Phones: dish pages use a floating back button and checkout has its own header
+  const hideOnPhone = pathname.startsWith("/menu/") || pathname === "/checkout";
   const isHome = pathname === "/";
   const isMenu = pathname === "/menu";
   const isDarkHero = isHome || isMenu;
@@ -54,7 +56,7 @@ export function Navbar() {
 
   return (
     <header suppressHydrationWarning
-      className={`w-full z-50 transition-all duration-300 fixed top-0 ${
+      className={`${hideOnPhone ? "hidden md:block " : ""}w-full z-50 transition-all duration-300 fixed top-0 ${
         isTransparent
           ? "text-white border-transparent shadow-none"
           : "bg-[#F9F6F0] text-primary border-b border-primary/10 shadow-sm"
@@ -71,14 +73,14 @@ export function Navbar() {
         />
       )}
 
-      <div className={`container-x flex items-center justify-between transition-all duration-300 ${isTransparent ? "py-5" : "py-3"}`}>
+      <div className={`container-x flex items-center justify-between transition-all duration-300 ${isTransparent ? "py-2.5 md:py-5" : "py-2 md:py-3"}`}>
         {/* Logo + Brand */}
         <Link href="/" className="flex items-center gap-3" aria-label="OVOW FOODS — home">
-          <span className="font-serif text-2xl md:text-3xl font-bold tracking-tight">
+          <span className="font-serif text-xl md:text-3xl font-bold tracking-tight">
             OVOW
           </span>
-          <Logo className="h-12 w-12 md:h-14 md:w-14" />
-          <span className="font-serif text-2xl md:text-3xl font-bold tracking-tight">
+          <Logo className="h-9 w-9 md:h-14 md:w-14" />
+          <span className="font-serif text-xl md:text-3xl font-bold tracking-tight">
             FOODS
           </span>
         </Link>
@@ -136,7 +138,7 @@ export function Navbar() {
           {/* Hamburger Menu (Mobile Only) */}
           <button 
             onClick={() => setIsMobileMenuOpen(true)}
-            className="md:hidden flex items-center justify-center w-12 h-12 -mr-3 text-inherit hover:opacity-70 transition-opacity"
+            className="hidden items-center justify-center w-12 h-12 -mr-3 text-inherit hover:opacity-70 transition-opacity"
             aria-label="Open menu"
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu"

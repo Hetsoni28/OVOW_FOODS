@@ -17,7 +17,9 @@ function ClockIcon() {
 
 
 export function ContactMap() {
-  const mapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(COMPANY_CONFIG.address)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+  // Pin our exact Google Maps location (from the business listing)
+  const { lat, lng } = COMPANY_CONFIG.geo;
+  const mapUrl = `https://maps.google.com/maps?q=${encodeURIComponent("OVOW FOODS")}@${lat},${lng}&ll=${lat},${lng}&z=16&ie=UTF8&iwloc=&output=embed`;
 
   return (
     <motion.div
@@ -53,6 +55,10 @@ export function ContactMap() {
               <p className="text-primary/70 text-sm leading-relaxed">
                 {COMPANY_CONFIG.address}
               </p>
+              <a href={COMPANY_CONFIG.directionsUrl} target="_blank" rel="noopener noreferrer"
+                className="mt-4 inline-flex h-10 items-center rounded-lg bg-[#0B2118] px-4 text-xs font-semibold uppercase tracking-widest text-white">
+                Get directions
+              </a>
             </div>
           </div>
         </div>
@@ -70,6 +76,18 @@ export function ContactMap() {
               {COMPANY_CONFIG.address}
             </p>
           </div>
+        </div>
+
+        {/* Directions — opens Google Maps navigation on the phone */}
+        <div className="mt-4 grid grid-cols-2 gap-2">
+          <a href={COMPANY_CONFIG.directionsUrl} target="_blank" rel="noopener noreferrer"
+            className="flex h-11 items-center justify-center rounded-xl bg-[#0B2118] text-[13px] font-semibold text-white">
+            Get directions
+          </a>
+          <a href={COMPANY_CONFIG.mapsUrl} target="_blank" rel="noopener noreferrer"
+            className="flex h-11 items-center justify-center rounded-xl border border-primary/15 text-[13px] font-semibold text-[#0B2118]">
+            Open in Maps
+          </a>
         </div>
 
         {/* Hours row */}

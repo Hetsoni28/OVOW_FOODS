@@ -43,7 +43,7 @@ export default async function Menu() {
         dangerouslySetInnerHTML={jsonLd([menuSchema, breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Menu", path: "/menu" }])])}
       />
       {/* ── Cinematic Hero Banner ── */}
-      <section className="relative md:min-h-[55vh] flex flex-col pt-[92px] md:pt-[160px] pb-4 md:pb-12 overflow-hidden bg-[#0B2118]">
+      <section className="relative md:min-h-[55vh] flex flex-col pt-[76px] md:pt-[160px] pb-4 md:pb-12 overflow-hidden bg-[#0B2118]">
         {/* Layer 1: Static image fallback */}
         <Image
           src="/images/hero-poster.jpg"

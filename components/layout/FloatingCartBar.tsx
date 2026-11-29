@@ -27,7 +27,7 @@ export function FloatingCartBar() {
         transition={{ type: "spring", stiffness: 260, damping: 20 }}
         // Positioned above the MobileBottomBar (which is roughly 64px tall on mobile)
         // On dish pages phones use the sticky "Add" bar instead, so hide this there
-        className={`${pathname.startsWith("/menu/") ? "hidden md:flex" : "flex"} fixed bottom-[72px] md:bottom-8 left-0 right-0 z-40 px-4 pointer-events-none justify-center`}
+        className={`${pathname.startsWith("/menu/") ? "hidden md:flex" : "flex"} fixed bottom-[84px] md:bottom-8 left-0 right-0 z-40 px-4 pointer-events-none justify-center`}
       >
         <button
           onClick={openCart}

@@ -161,7 +161,7 @@ export default async function Product({
   ]);
 
   return (
-    <div className="min-h-screen bg-[#F8F4EA] pt-[72px] pb-48 md:pt-24 md:pb-20">
+    <div className="min-h-screen bg-[#F8F4EA] pt-0 pb-48 md:pt-24 md:pb-20">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd([productSchema, breadcrumbSchema])} />
       <ScrollToTop />
       <div className="max-w-7xl mx-auto px-4 md:px-8">

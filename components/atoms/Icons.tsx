@@ -62,13 +62,11 @@ export function IconCheck({ size = 20, className, ...p }: IconProps) {
 }
 
 export function IconCheckCircle({ size = 20, className, ...p }: IconProps) {
+  // Check in a circle
   return (
-    // Premium leaf/check — organic feel for a food brand
     <svg {...defaults(size)} className={className} {...p}>
-      {/* Outer square rotated 45° = diamond */}
-      <path d="M12 2 L22 12 L12 22 L2 12 Z" strokeWidth="1.2" strokeLinejoin="round" />
-      {/* Clean checkmark inside */}
-      <path d="M8.5 12l2.5 2.5 4.5-4.5" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="12" cy="12" r="9.25" />
+      <path d="m8 12.3 2.7 2.7L16.2 9.4" />
     </svg>
   );
 }
@@ -344,16 +342,23 @@ export function IconTrophy({ size = 20, className, ...p }: IconProps) {
 
 /** IconFlame — backward-compat alias for IconTrophy */
 export function IconFlame({ size = 20, className, ...p }: IconProps) {
-  return <IconTrophy size={size} className={className} {...p} />;
+  // Flame — hot / spicy / trending
+  return (
+    <svg {...defaults(size)} className={className} {...p}>
+      <path d="M12 2.5c.6 3.1 4.5 5.2 4.5 9.6A4.5 4.5 0 0 1 12 16.6a4.5 4.5 0 0 1-4.5-4.5c0-1.7.7-3 1.6-4 .1 1.5.9 2.4 1.9 2.6C10.6 8 10.9 5 12 2.5z" />
+      <path d="M12 21.5a6.3 6.3 0 0 0 6.3-6.3" />
+      <path d="M5.7 15.2a6.3 6.3 0 0 0 6.3 6.3" />
+    </svg>
+  );
 }
 
 
 export function IconLeaf({ size = 20, className, ...p }: IconProps) {
+  // Leaf — pure vegetarian
   return (
     <svg {...defaults(size)} className={className} {...p}>
-      <path d="M11 20A7 7 0 015 9.9C3.3 7.8 3 6 3 6s2.8.3 5 2.4A7 7 0 0111 20z" />
-      <path d="M11 20c0-5.523 3-9 9-11 0 0 .5 7-4 11" />
-      <line x1="11" y1="20" x2="11" y2="12" />
+      <path d="M20 3.5C10 3.5 4.5 8.8 4.5 15.2c0 1.7.4 3.3 1 4.8 6.5 0 14.5-3.2 14.5-16.5z" />
+      <path d="M4 21c3-5.6 7-9.3 11.5-12" />
     </svg>
   );
 }
@@ -529,21 +534,14 @@ export function IconMessageSquare({ size = 20, className, ...p }: IconProps) {
 }
 
 export function IconScale({ size = 20, className, ...p }: IconProps) {
+  // Kitchen weighing scale (plate on top, dial on the body) — portion size
   return (
-    // Classic balance scale — universally recognised for portion/weight
     <svg {...defaults(size)} className={className} {...p}>
-      {/* Central pole */}
-      <line x1="12" y1="3" x2="12" y2="20" strokeLinecap="round" />
-      {/* Horizontal beam */}
-      <line x1="3" y1="8" x2="21" y2="8" strokeLinecap="round" />
-      {/* Left pan rope + arc */}
-      <line x1="5" y1="8" x2="5" y2="13" strokeLinecap="round" />
-      <path d="M2 13h6" strokeLinecap="round" />
-      {/* Right pan rope + arc */}
-      <line x1="19" y1="8" x2="19" y2="13" strokeLinecap="round" />
-      <path d="M16 13h6" strokeLinecap="round" />
-      {/* Base */}
-      <path d="M9 20h6" strokeLinecap="round" />
+      <path d="M4 5.5h16" />
+      <path d="M12 5.5v3" />
+      <path d="M6.5 8.5h11a2 2 0 0 1 2 2.2l-.9 8.3a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8l-.9-8.3a2 2 0 0 1 2-2.2z" />
+      <circle cx="12" cy="14.5" r="3" />
+      <path d="m12 14.5 1.4-1.4" />
     </svg>
   );
 }
@@ -574,10 +572,13 @@ export function IconChefHat({ size = 20, className, ...p }: IconProps) {
 }
 
 export function IconUtensilsCrossed({ size = 20, className, ...p }: IconProps) {
+  // Fork and knife (not crossed — reads clearly at small sizes)
   return (
     <svg {...defaults(size)} className={className} {...p}>
-      <path d="M3 3l18 18M12.67 6.67L14 8l-2 2 6 6a2 2 0 010 2.83A2 2 0 0115.17 19L9 12.83 7 15l-1.33-1.33L9 10 3 4" />
-      <path d="M21 3L11 13M9 3v4l2 2-4 4-5-5 4-4 2 2V3" />
+      <path d="M5.5 2.5v6a2.5 2.5 0 0 0 5 0v-6" />
+      <path d="M8 2.5v19" />
+      <path d="M18.5 15.5V2.5a4.5 4.5 0 0 0-4 4.5v6.5a2 2 0 0 0 2 2h2z" />
+      <path d="M18.5 15.5v6" />
     </svg>
   );
 }
@@ -731,27 +732,13 @@ export function IconStatusSoldOut({ size = 12, className }: { size?: number; cla
  * strokeWidth 1.9, round caps, 24×24 viewBox.
  */
 export function IconKidsSpecial({ size = 20, className, ...p }: IconProps) {
+  // Kids special — a lollipop
   return (
-    <svg aria-hidden="true" focusable="false"
-      width={size} height={size} viewBox="0 0 24 24"
-      fill="none" stroke="currentColor"
-      strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"
-      className={className} {...p}
-    >
-      {/* Puffed cloud crown — 3 overlapping arcs */}
-      <path d="M7 13 C7 8 9 5 12 5 C15 5 17 8 17 13" />
-      <path d="M7 13 C5.5 13 4 12 4 10 C4 8 5.5 7 7 7.5" />
-      <path d="M17 13 C18.5 13 20 12 20 10 C20 8 18.5 7 17 7.5" />
-      {/* Narrow column connecting crown to brim */}
-      <line x1="9.5" y1="13" x2="9.5" y2="16" />
-      <line x1="14.5" y1="13" x2="14.5" y2="16" />
-      {/* Wide flat brim */}
-      <rect x="6" y="16" width="12" height="2.5" rx="0.8" />
-      {/* 4-point star centred in crown */}
-      <path
-        d="M12 7.5 L12.4 9.2 L14.2 9.5 L12.4 9.8 L12 11.5 L11.6 9.8 L9.8 9.5 L11.6 9.2 Z"
-        fill="currentColor" stroke="none"
-      />
+    <svg {...defaults(size)} className={className} {...p}>
+      <circle cx="12" cy="9" r="5.5" />
+      <path d="M12 14.5V22" />
+      <path d="M12 6.2a2.8 2.8 0 0 1 2.8 2.8" />
+      <path d="M9.3 9a2.7 2.7 0 0 1 2.7-2.8" />
     </svg>
   );
 }
@@ -763,25 +750,13 @@ export function IconKidsSpecial({ size = 20, className, ...p }: IconProps) {
  * strokeWidth 1.9, round caps, 24×24 viewBox.
  */
 export function IconPreOrder({ size = 20, className, ...p }: IconProps) {
+  // Pre-order — calendar with a clock
   return (
-    <svg aria-hidden="true" focusable="false"
-      width={size} height={size} viewBox="0 0 24 24"
-      fill="none" stroke="currentColor"
-      strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"
-      className={className} {...p}
-    >
-      {/* Cloche dome — slightly left-biased to give room for clock */}
-      <path d="M3 15 Q3 7 10.5 7 Q16 7 16 15" />
-      {/* Handle nub on top */}
-      <path d="M9.5 7 Q10.5 5 11.5 7" strokeWidth="1.6" />
-      {/* Plate rim */}
-      <line x1="2" y1="15" x2="17" y2="15" />
-      {/* Clock face — bottom-right corner badge */}
-      <circle cx="19.5" cy="19.5" r="4" />
-      {/* Hour hand — pointing up (12) */}
-      <line x1="19.5" y1="19.5" x2="19.5" y2="17" />
-      {/* Minute hand — pointing right (3) */}
-      <line x1="19.5" y1="19.5" x2="22" y2="19.5" />
+    <svg {...defaults(size)} className={className} {...p}>
+      <rect x="3" y="4.5" width="13" height="13" rx="2" />
+      <path d="M3 8.5h13M7 2.8v3.4M12 2.8v3.4" />
+      <circle cx="17" cy="17" r="4.5" fill="var(--icon-bg, white)" />
+      <path d="M17 15v2.2l1.4 1" />
     </svg>
   );
 }
@@ -793,36 +768,14 @@ export function IconPreOrder({ size = 20, className, ...p }: IconProps) {
  * strokeWidth 1.9, round caps, 24×24 viewBox.
  */
 export function IconSignatureDish({ size = 20, className, ...p }: IconProps) {
+  // Signature dish — a serving cloche
   return (
-    <svg aria-hidden="true" focusable="false"
-      width={size} height={size} viewBox="0 0 24 24"
-      fill="none" stroke="currentColor"
-      strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"
-      className={className} {...p}
-    >
-      {/* ── TOQUE HAT ── */}
-      <path d="M8.5 9 V7.5 C7.5 7.5 6.5 6.5 6.5 5 C6.5 3 8.5 2.5 12 2.5 C15.5 2.5 17.5 3 17.5 5 C17.5 6.5 16.5 7.5 15.5 7.5 V9 Z" />
-      {/* Hat pleats */}
-      <path d="M10 5.5 V9" />
-      <path d="M14 5.5 V9" />
-
-      {/* ── HEAD ── */}
-      <circle cx="12" cy="11.5" r="2.5" />
-
-      {/* ── CHEF COAT BODY ── */}
-      <path d="M5 22 V20 C5 17 7.5 15 10.5 15 H13.5 C16.5 15 19 17 19 20 V22" />
-      
-      {/* ── COLLAR ── */}
-      <path d="M10 15 L12 17 L14 15" />
-      
-      {/* ── PLACKET ── */}
-      <path d="M12 17 V22" />
-
-      {/* ── BUTTONS ── */}
-      <circle cx="9.5" cy="18.5" r="0.7" fill="currentColor" stroke="none" />
-      <circle cx="14.5" cy="18.5" r="0.7" fill="currentColor" stroke="none" />
-      <circle cx="9.5" cy="21" r="0.7" fill="currentColor" stroke="none" />
-      <circle cx="14.5" cy="21" r="0.7" fill="currentColor" stroke="none" />
+    <svg {...defaults(size)} className={className} {...p}>
+      <path d="M3.5 16.5a8.5 8.5 0 0 1 17 0" />
+      <path d="M2.5 16.5h19" />
+      <path d="M4.5 19.5h15" />
+      <path d="M12 5.2V8" />
+      <circle cx="12" cy="4.3" r="1.1" />
     </svg>
   );
 }
@@ -832,19 +785,11 @@ export function IconSignatureDish({ size = 20, className, ...p }: IconProps) {
  * Two styles available; use Trophy for default. This is the animated-flame variant.
  */
 export function IconBestsellerFire({ size = 20, className, ...p }: IconProps) {
+  // Bestseller — a full flame with an inner flame
   return (
-    <svg aria-hidden="true" focusable="false"
-      width={size} height={size} viewBox="0 0 24 24"
-      fill="none" stroke="currentColor" strokeWidth="1.6"
-      strokeLinecap="round" strokeLinejoin="round"
-      className={className} {...p}
-    >
-      {/* Outer flame shape */}
-      <path d="M12 2 C 12 2 17 6 17 11 C 17 14 15.5 15.5 14 16 C 14.5 13 13 11 12 10 C 11 12 10 13.5 10.5 16 C 9 15.5 7 14 7 11 C 7 6 12 2 12 2 Z" />
-      {/* Inner bright core */}
-      <path d="M12 10 C 12 10 13.5 12 13 14 C 12.5 15 11.5 15 11 14 C 10.5 12 12 10 12 10 Z" fill="currentColor" stroke="none" />
-      {/* Base glow line */}
-      <path d="M8 20 Q12 22 16 20" strokeWidth="1.2" />
+    <svg {...defaults(size)} className={className} {...p}>
+      <path d="M12 2.8c.7 3.3 5.3 5.4 5.3 10.4a5.3 5.3 0 0 1-10.6 0c0-2.1.9-3.7 2-4.9.1 1.8 1 2.9 2.3 3.2C10.5 9.1 10.8 5.6 12 2.8z" />
+      <path d="M12 14.6c-1 .9-1.6 1.8-1.6 2.8a1.6 1.6 0 0 0 3.2 0c0-1-.6-1.9-1.6-2.8z" />
     </svg>
   );
 }
@@ -858,155 +803,120 @@ export function IconBestsellerFire({ size = 20, className, ...p }: IconProps) {
  * highlight. Reads clearly at any size ≥ 24 px.
  */
 export function IconSwaminarayan({ size = 24, className }: { size?: number; className?: string }) {
+  // Swaminarayan tilak-chandlo: U-shaped chandan tilak with a red kumkum dot,
+  // on a saffron disc. Bold, simple shapes so it reads at 12px (cart) and 32px.
   return (
     <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
-
-      {/* ── Deep-green background disc ── */}
-      <circle cx="12" cy="12" r="12" fill="#0B2118" />
-
-      {/* ── Bold outer gold ring ── */}
-      <circle cx="12" cy="12" r="11.1" stroke="#C9A24A" strokeWidth="1.2" fill="none" />
-
-      {/* ── 8 mandala accent dots on the ring (cardinal + diagonal) ── */}
-      {/* Top */}
-      <circle cx="12"   cy="2.5"  r="0.75" fill="#C9A24A" />
-      {/* Top-right */}
-      <circle cx="18.7" cy="5.3"  r="0.75" fill="#C9A24A" />
-      {/* Right */}
-      <circle cx="21.5" cy="12"   r="0.75" fill="#C9A24A" />
-      {/* Bottom-right */}
-      <circle cx="18.7" cy="18.7" r="0.75" fill="#C9A24A" />
-      {/* Bottom */}
-      <circle cx="12"   cy="21.5" r="0.75" fill="#C9A24A" />
-      {/* Bottom-left */}
-      <circle cx="5.3"  cy="18.7" r="0.75" fill="#C9A24A" />
-      {/* Left */}
-      <circle cx="2.5"  cy="12"   r="0.75" fill="#C9A24A" />
-      {/* Top-left */}
-      <circle cx="5.3"  cy="5.3"  r="0.75" fill="#C9A24A" />
-
-      {/* ── Inner ring ── */}
-      <circle cx="12" cy="12" r="9.3" stroke="#C9A24A" strokeWidth="0.35" fill="none" />
-
-      {/* ── 6 bold lotus petals ── */}
-      {/* Top petal */}
-      <path d="M10.6 10 Q11.3 5 12 4.2 Q12.7 5 13.4 10 Z"
-        fill="#C9A24A" fillOpacity="0.82" />
-      {/* Top-right petal */}
-      <path d="M13.3 10.5 Q17.5 7 18.4 7.5 Q18.2 8.8 14.6 11.8 Z"
-        fill="#C9A24A" fillOpacity="0.82" />
-      {/* Bottom-right petal */}
-      <path d="M13.8 13.8 Q17.5 17.2 17.5 18.2 Q16.2 18.6 12.8 15.4 Z"
-        fill="#C9A24A" fillOpacity="0.82" />
-      {/* Bottom petal */}
-      <path d="M10.6 14 Q11.3 19 12 19.8 Q12.7 19 13.4 14 Z"
-        fill="#C9A24A" fillOpacity="0.82" />
-      {/* Bottom-left petal */}
-      <path d="M10.2 13.8 Q6.5 17.2 6.5 18.2 Q7.8 18.6 11.2 15.4 Z"
-        fill="#C9A24A" fillOpacity="0.82" />
-      {/* Top-left petal */}
-      <path d="M10.7 10.5 Q6.5 7 5.6 7.5 Q5.8 8.8 9.4 11.8 Z"
-        fill="#C9A24A" fillOpacity="0.82" />
-
-      {/* ── Centre mask — hides raw petal bases for clean layering ── */}
-      <circle cx="12" cy="12" r="6.2" fill="#0B2118" />
-
-      {/* ── Inner ornamental ring ── */}
-      <circle cx="12" cy="12" r="5.7" stroke="#C9A24A" strokeWidth="0.5" fill="none" />
-
-      {/* ── Tilak left stripe — curved path (not a plain rectangle) ── */}
-      <path
-        d="M10.1 9.6 C 9.7 11.5 9.7 14 10.1 16.4
-           C 10.3 17 11.1 17 11.4 16.4
-           C 11.8 14 11.8 11.5 11.5 9.6
-           C 11.3 8.9 10.3 8.9 10.1 9.6 Z"
-        fill="#C9A24A"
-      />
-
-      {/* ── Tilak right stripe ── */}
-      <path
-        d="M12.5 9.6 C 12.2 11.5 12.2 14 12.5 16.4
-           C 12.8 17 13.6 17 13.8 16.4
-           C 14.2 14 14.3 11.5 13.9 9.6
-           C 13.7 8.9 12.7 8.9 12.5 9.6 Z"
-        fill="#C9A24A"
-      />
-
-      {/* ── Saffron chandlo (sacred dot) above tilak ── */}
-      <circle cx="12" cy="8" r="2.2" fill="#F97316" />
-      {/* Specular highlight for 3-D feel */}
-      <circle cx="11.2" cy="7.3" r="0.75" fill="white" fillOpacity="0.4" />
-
+      <circle cx="12" cy="12" r="11.5" fill="#E56B1F" />
+      <circle cx="12" cy="12" r="11.5" fill="url(#swami-glow)" />
+      <circle cx="12" cy="12" r="9.9" stroke="#FFD27A" strokeWidth=".9" />
+      {/* chandan tilak — U with arms tapering to points, as applied on the forehead */}
+      <path d="M8.1 4.6 9.7 5.4v6.7c0 1.8.9 3 2.3 3s2.3-1.2 2.3-3V5.4l1.6-.8v7.7c0 3-1.6 4.9-3.9 4.9s-3.9-1.9-3.9-4.9z" fill="#FFF1CF" />
+      {/* kumkum chandlo */}
+      <circle cx="12" cy="11.6" r="1.75" fill="#B3121B" />
+      <circle cx="11.5" cy="11.1" r=".45" fill="#F2565E" />
+      <defs>
+        <radialGradient id="swami-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(9 7) rotate(50) scale(16)">
+          <stop stopColor="#FF9A3D" stopOpacity=".9" />
+          <stop offset="1" stopColor="#C4500F" stopOpacity="0" />
+        </radialGradient>
+      </defs>
     </svg>
   );
 }
 
 // ── Extra Paneer Icon — stylised cube with texture lines ──────────────────────
 export function IconPaneer({ size = 24, className, ...p }: IconProps) {
+  // Two fresh paneer cubes — soft cream faces, shaded sides, pressed-curd texture
   return (
-    <svg aria-hidden="true" focusable="false"
-      width={size} height={size} viewBox="0 0 24 24"
-      fill="none" stroke="currentColor" strokeWidth="1.6"
-      strokeLinecap="round" strokeLinejoin="round"
-      className={className} {...p}
-    >
-      {/* Main block face (front) */}
-      <path d="M3 8 L12 5 L21 8 L21 17 L12 20 L3 17 Z" />
-      {/* Top face */}
-      <path d="M3 8 L12 11 L21 8" />
-      {/* Vertical spine */}
-      <line x1="12" y1="11" x2="12" y2="20" />
-      {/* Texture cut lines on front-left face */}
-      <line x1="5" y1="11.5" x2="11" y2="13.5" strokeWidth="0.9" strokeOpacity="0.6" />
-      <line x1="5" y1="14" x2="11" y2="16" strokeWidth="0.9" strokeOpacity="0.6" />
-      {/* Texture cut lines on front-right face */}
-      <line x1="13" y1="13.5" x2="19" y2="11.5" strokeWidth="0.9" strokeOpacity="0.6" />
-      <line x1="13" y1="16" x2="19" y2="14" strokeWidth="0.9" strokeOpacity="0.6" />
+    <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...p}>
+      {/* back cube */}
+      <path d="M11.5 4.2 16.8 2.6l4.6 1.9-5.2 1.7z" fill="#FFFDF4" />
+      <path d="m11.5 4.2 4.7 2v6.1l-4.7-2z" fill="#F1E3BE" />
+      <path d="M16.2 6.2 21.4 4.5v6l-5.2 1.8z" fill="#E4CF9C" />
+      <path d="m11.5 4.2 5.3-1.6 4.6 1.9v6l-5.2 1.8-4.7-2z M11.5 4.2l4.7 2 5.2-1.7 M16.2 6.2v6.1" stroke="currentColor" strokeWidth="1.1" strokeLinejoin="round" />
+      {/* front cube */}
+      <path d="M2.6 10.6 9 8.5l6.1 2.4-6.4 2.2z" fill="#FFFDF4" />
+      <path d="m2.6 10.6 6.1 2.5v8l-6.1-2.6z" fill="#F4E8C8" />
+      <path d="M8.7 13.1 15.1 10.9v7.9l-6.4 2.3z" fill="#E6D3A3" />
+      <path d="M2.6 10.6 9 8.5l6.1 2.4v7.9l-6.4 2.3-6.1-2.6z M2.6 10.6l6.1 2.5 6.4-2.2 M8.7 13.1v8" stroke="currentColor" strokeWidth="1.25" strokeLinejoin="round" />
+      {/* curd texture */}
+      <circle cx="4.6" cy="14.4" r=".45" fill="#C9A86A" />
+      <circle cx="6.4" cy="16.9" r=".4" fill="#C9A86A" />
+      <circle cx="5" cy="18" r=".3" fill="#C9A86A" />
+      <circle cx="11.2" cy="15.2" r=".4" fill="#B99556" />
+      <circle cx="12.9" cy="17.6" r=".45" fill="#B99556" />
+      <circle cx="8.6" cy="10.6" r=".35" fill="#D9C08A" />
+      <circle cx="17.9" cy="7.6" r=".35" fill="#B99556" />
     </svg>
   );
 }
 
 // ── Extra Cheese Icon — classic wedge with holes ──────────────────────────────
 export function IconCheese({ size = 24, className, ...p }: IconProps) {
+  // Golden cheese wedge — sloped top, darker rind side, natural holes
   return (
-    <svg aria-hidden="true" focusable="false"
-      width={size} height={size} viewBox="0 0 24 24"
-      fill="none" stroke="currentColor" strokeWidth="1.6"
-      strokeLinecap="round" strokeLinejoin="round"
-      className={className} {...p}
-    >
-      {/* Cheese wedge outline */}
-      <path d="M2 17 L12 4 L22 17 Z" />
-      {/* Base line */}
-      <line x1="2" y1="17" x2="22" y2="17" />
-      {/* Cheese holes */}
-      <circle cx="12" cy="14" r="1.3" />
-      <circle cx="8.5" cy="13" r="0.9" />
-      <circle cx="15.5" cy="13" r="0.9" />
+    <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...p}>
+      <path d="M2.5 11.5 15 5.2l6.5 4.3-13 4.4z" fill="#FFE07A" />
+      <path d="m2.5 11.5 6 2.4v6.7l-6-2.5z" fill="#F7C948" />
+      <path d="M8.5 13.9 21.5 9.5v6.6l-13 4.5z" fill="#F2B53A" />
+      <path d="M2.5 11.5 15 5.2l6.5 4.3v6.6l-13 4.5-6-2.5z M2.5 11.5l6 2.4 13-4.4 M8.5 13.9v6.7" stroke="currentColor" strokeWidth="1.25" strokeLinejoin="round" />
+      {/* holes */}
+      <ellipse cx="12.4" cy="15.8" rx="1.25" ry="1.05" fill="#C98A1C" />
+      <ellipse cx="17.4" cy="13.4" rx=".85" ry=".75" fill="#C98A1C" />
+      <ellipse cx="15" cy="18.2" rx=".6" ry=".5" fill="#C98A1C" />
+      <ellipse cx="5" cy="15.6" rx=".75" ry=".95" fill="#D99A25" />
+      <ellipse cx="11.6" cy="9.6" rx="1" ry=".5" fill="#E9B23B" />
+      <ellipse cx="15.6" cy="8.4" rx=".6" ry=".3" fill="#E9B23B" />
     </svg>
   );
 }
 
 // ── Extra Raita Icon — bowl with yogurt ripple + garnish dot ─────────────────
 export function IconRaita({ size = 24, className, ...p }: IconProps) {
+  // Bowl of boondi raita — clay bowl, white yogurt, golden boondi, mint leaf
   return (
-    <svg aria-hidden="true" focusable="false"
-      width={size} height={size} viewBox="0 0 24 24"
-      fill="none" stroke="currentColor" strokeWidth="1.6"
-      strokeLinecap="round" strokeLinejoin="round"
-      className={className} {...p}
-    >
-      {/* Bowl body */}
-      <path d="M4 9 Q4 19 12 19 Q20 19 20 9 Z" />
-      {/* Bowl rim */}
-      <path d="M3 9 Q3 7 12 7 Q21 7 21 9" />
-      {/* Yogurt surface ripple */}
-      <path d="M8 11 Q10 9.5 12 11 Q14 12.5 16 11" strokeWidth="1.2" strokeOpacity="0.7" />
-      {/* Garnish dot (jeera / masala) */}
-      <circle cx="12" cy="14" r="1" fill="currentColor" strokeWidth="0" />
-      {/* Two small garnish dots */}
-      <circle cx="9" cy="13.5" r="0.6" fill="currentColor" strokeWidth="0" />
-      <circle cx="15" cy="13.5" r="0.6" fill="currentColor" strokeWidth="0" />
+    <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...p}>
+      {/* bowl */}
+      <path d="M2.8 11.2h18.4c0 5-4 8.6-9.2 8.6s-9.2-3.6-9.2-8.6z" fill="#C8693E" />
+      <path d="M5.2 15.6c1.6 1.9 4 3 6.8 3" stroke="#E08A5C" strokeWidth="1" strokeLinecap="round" />
+      <path d="M9.5 19.6h5l-.6 1.6H10.1z" fill="#A9532D" />
+      {/* yogurt surface */}
+      <ellipse cx="12" cy="11.2" rx="9.2" ry="2.6" fill="#FFFDF7" />
+      <path d="M2.8 11.2h18.4c0 5-4 8.6-9.2 8.6s-9.2-3.6-9.2-8.6z M9.5 19.6l.6 1.6h3.8l.6-1.6" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+      <ellipse cx="12" cy="11.2" rx="9.2" ry="2.6" stroke="currentColor" strokeWidth="1.2" />
+      {/* boondi */}
+      <circle cx="8" cy="11" r=".95" fill="#E7A833" />
+      <circle cx="10.4" cy="12.1" r=".85" fill="#E7A833" />
+      <circle cx="14.2" cy="12" r=".9" fill="#E7A833" />
+      <circle cx="16.3" cy="10.7" r=".75" fill="#E7A833" />
+      <circle cx="12.3" cy="10.3" r=".6" fill="#D98F22" />
+      {/* jeera dust */}
+      <circle cx="9.3" cy="10" r=".25" fill="#7A4B22" />
+      <circle cx="15.2" cy="11.5" r=".25" fill="#7A4B22" />
+      {/* mint leaf */}
+      <path d="M12.4 9.6c.3-2.4 2.2-3.8 4.6-3.6-.2 2.4-2.2 3.9-4.6 3.6z" fill="#3E9B57" />
+      <path d="M12.4 9.6c1.2-1 2.6-2.1 4.3-3.3" stroke="#2A7A41" strokeWidth=".6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IconOnionGarlic({ size = 24, className, ...p }: IconProps) {
+  // Red onion + garlic bulb — "Regular" preparation (with onion & garlic)
+  return (
+    <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...p}>
+      {/* onion */}
+      <path d="M8.6 6.4c-.2-1.6.4-3 1.3-3.9" stroke="#5F9E4A" strokeWidth="1.1" strokeLinecap="round" />
+      <path d="M9 6.6c-3.4.6-5.8 3.8-5.6 7.3.2 3.5 2.7 5.9 5.8 5.9s5.4-2.6 5.4-5.9C14.6 10.5 12.4 7.2 9 6.6z" fill="#A83A5E" />
+      <path d="M9.2 7.4c-1.3 2-1.8 4.3-1.6 6.6.2 2.2 1 4.1 1.8 5.4" stroke="#7E2445" strokeWidth=".8" strokeLinecap="round" />
+      <path d="M9.4 7.3c1.7 1.8 2.7 4.1 2.8 6.5.1 2.1-.4 4.1-1.2 5.6" stroke="#C85A7E" strokeWidth=".8" strokeLinecap="round" />
+      <path d="M9 6.6c-3.4.6-5.8 3.8-5.6 7.3.2 3.5 2.7 5.9 5.8 5.9s5.4-2.6 5.4-5.9C14.6 10.5 12.4 7.2 9 6.6z" stroke="currentColor" strokeWidth="1.1" />
+      {/* garlic */}
+      <path d="M17.2 9.6c-.1-1 .2-1.9.7-2.6" stroke="#9BA86A" strokeWidth="1" strokeLinecap="round" />
+      <path d="M17.3 9.8c-2.4.4-4.3 2.6-4.3 5.3 0 2.7 1.9 4.7 4.3 4.7s4.3-2 4.3-4.7c0-2.7-1.9-4.9-4.3-5.3z" fill="#FBF6EA" />
+      <path d="M17.3 10.2c-1.1 1.4-1.6 3.1-1.5 4.9.1 1.7.6 3.2 1.5 4.4M17.3 10.2c1 1.4 1.5 3.1 1.5 4.9 0 1.7-.5 3.2-1.5 4.4" stroke="#D9CDB0" strokeWidth=".8" strokeLinecap="round" />
+      <path d="M17.3 9.8c-2.4.4-4.3 2.6-4.3 5.3 0 2.7 1.9 4.7 4.3 4.7s4.3-2 4.3-4.7c0-2.7-1.9-4.9-4.3-5.3z" stroke="currentColor" strokeWidth="1.1" />
+      <path d="M15.8 20.1h3" stroke="#C9B98E" strokeWidth=".9" strokeLinecap="round" />
     </svg>
   );
 }

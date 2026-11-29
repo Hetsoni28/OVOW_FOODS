@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { IconPlus, IconMinus, IconCheck, IconShoppingBag, IconArrowRight, IconBellOff, IconStatusAvailable, IconStatusLimited, IconStatusSoldOut, IconSwaminarayan, IconPaneer, IconCheese, IconRaita } from "@/components/atoms/Icons";
+import { IconPlus, IconMinus, IconCheck, IconShoppingBag, IconArrowRight, IconBellOff, IconStatusAvailable, IconStatusLimited, IconStatusSoldOut, IconSwaminarayan, IconPaneer, IconCheese, IconRaita, IconOnionGarlic } from "@/components/atoms/Icons";
 import { useCart } from "@/context/CartContext";
 import { Product } from "@/types";
 import { motion, AnimatePresence } from "framer-motion";
@@ -121,281 +121,42 @@ export function AddToCartBlock({ product }: { product: Product }) {
         </div>
       )}
 
-      {/* ── SWAMINARAYAN VARIANT SELECTOR — shows on every product ── */}
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        className="mb-6"
-      >
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary/70 mb-3">
-          Preparation Style
-        </p>
-        <div className="grid grid-cols-2 gap-3" role="group" aria-label="Preparation style">
-          {/* Regular Option */}
-          <button
-            onClick={() => setVariant('regular')}
-            aria-pressed={variant === 'regular'}
-            className={`relative flex flex-col items-center justify-center gap-2.5 p-4 border-2 transition-all duration-300 ${
-              variant === 'regular'
-                ? 'border-[#C9A24A] bg-[#C9A24A]/5'
-                : 'border-primary/10 hover:border-primary/25 bg-white'
-            }`}
-          >
-            {/* Veg indicator dot */}
-            <div className="flex items-center justify-center w-6 h-6 border border-[#2E7D4F] rounded-sm bg-white">
-              <div className="w-3 h-3 rounded-full bg-[#2E7D4F]" />
-            </div>
-            <div className="text-center">
-              <p className={`text-xs font-bold uppercase tracking-widest ${
-                variant === 'regular' ? 'text-primary' : 'text-primary/70'
-              }`}>
-                Regular
-              </p>
-              <p className="text-[9px] text-primary/70 mt-0.5">With onion &amp; garlic</p>
-            </div>
-            {variant === 'regular' && (
-              <motion.div
-                layoutId="variant-indicator"
-                className="absolute inset-0 border-2 border-[#C9A24A] pointer-events-none"
-                transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-              />
-            )}
-          </button>
+      {/* ── Customise: app-style option groups (real radio / checkbox inputs) ── */}
+      <OptionGroup title="Preparation style" hint="Required · Pick 1">
+        <OptionRow
+          type="radio" name="variant" checked={variant === "regular"} onChange={() => setVariant("regular")}
+          icon={<IconOnionGarlic size={30} className="text-[#0B2118]" />}
+          title="Regular" desc="Cooked with onion & garlic"
+        />
+        <OptionRow
+          type="radio" name="variant" checked={variant === "swaminarayan"} onChange={() => setVariant("swaminarayan")}
+          icon={<IconSwaminarayan size={30} />}
+          title="Swaminarayan" desc="No onion, no garlic"
+        />
+      </OptionGroup>
 
-          {/* Swaminarayan Option */}
-          <button
-            onClick={() => setVariant('swaminarayan')}
-            aria-pressed={variant === 'swaminarayan'}
-            className={`relative flex flex-col items-center justify-center gap-2.5 p-4 border-2 transition-all duration-300 ${
-              variant === 'swaminarayan'
-                ? 'border-[#0B2118] bg-[#0B2118]/5'
-                : 'border-primary/10 hover:border-[#0B2118]/40 bg-white'
-            }`}
-          >
-            {/* Real Swaminarayan icon */}
-            <IconSwaminarayan size={32} />
-            <div className="text-center">
-              <p className={`text-[9px] font-black uppercase tracking-[0.18em] mt-1 ${
-                variant === 'swaminarayan' ? 'text-[#0B2118]' : 'text-primary/70'
-              }`}>
-                Swaminarayan
-              </p>
-              <p className="text-[8px] text-primary/70 mt-0.5">No onion or garlic</p>
-            </div>
-            {variant === 'swaminarayan' && (
-              <motion.div
-                layoutId="variant-indicator"
-                className="absolute inset-0 border-2 border-[#0B2118] pointer-events-none"
-                transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-              />
-            )}
-          </button>
-        </div>
-      </motion.div>
-
-      {/* ── FREE RAITA ADD-ON ─── */}
       {product.includedRaita && (
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-6"
-        >
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary/70 mb-3">
-            Add-ons
-          </p>
-          <button
-            onClick={() => setWantsRaita((v) => !v)}
-            aria-pressed={wantsRaita}
-            className={`w-full flex items-center gap-4 p-4 border-2 transition-all duration-300 text-left group ${
-              wantsRaita
-                ? "border-[#C9A24A] bg-[#C9A24A]/5 shadow-[0_0_20px_rgba(201,162,74,0.12)]"
-                : "border-primary/10 hover:border-primary/30 bg-white"
-            }`}
-          >
-            {/* Custom Checkbox */}
-            <div
-              className={`w-6 h-6 flex-shrink-0 border-2 flex items-center justify-center transition-all duration-200 ${
-                wantsRaita
-                  ? "border-[#C9A24A] bg-[#C9A24A]"
-                  : "border-primary/20 bg-white group-hover:border-primary/40"
-              }`}
-            >
-              <AnimatePresence>
-                {wantsRaita && (
-                  <motion.div
-                    key="check"
-                    initial={{ scale: 0, rotate: -90 }}
-                    animate={{ scale: 1, rotate: 0 }}
-                    exit={{ scale: 0 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                  >
-                    <IconCheck size={14} strokeWidth={3} className="text-white" />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Label */}
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className={`font-bold text-sm flex items-center gap-1.5 ${wantsRaita ? "text-primary" : "text-primary/70"}`}>
-                  <IconRaita size={18} className={wantsRaita ? "text-primary" : "text-primary/50"} />
-                  Add Raita
-                </span>
-                <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 bg-green-100 text-green-700 border border-green-200">
-                  FREE
-                </span>
-              </div>
-              <p className="text-xs text-primary/70 mt-0.5">
-                Freshly prepared boondi raita — the perfect companion to your biryani
-              </p>
-            </div>
-
-            {/* Price */}
-            <span className={`text-base font-serif font-bold flex-shrink-0 ${wantsRaita ? "text-[#14532D]" : "text-primary/70"}`}>
-              ₹0
-            </span>
-          </button>
-        </motion.div>
+        <OptionGroup title="On the house" hint="Free with this dish">
+          <OptionRow
+            type="checkbox" checked={wantsRaita} onChange={() => setWantsRaita((v) => !v)}
+            icon={<IconRaita size={30} className="text-[#0B2118]" />}
+            title="Boondi raita" desc="The perfect companion to your biryani"
+            price={<span className="text-xs font-bold uppercase tracking-wider text-[#14532D]">Free</span>}
+          />
+        </OptionGroup>
       )}
 
-      {/* ── EXTRAS SELECTOR — World-Class Design ── */}
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-        className="mb-6"
-      >
-        {/* Section Header */}
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-2.5">
-            <div className="w-1 h-5 bg-[#C9A24A]" />
-            <p className="text-[11px] font-black uppercase tracking-[0.25em] text-primary">
-              Customize Your Order
-            </p>
-          </div>
-          <span className="text-[9px] font-bold uppercase tracking-widest text-primary/70 bg-primary/5 px-2.5 py-1 border border-primary/10">
-            Optional
-          </span>
-        </div>
-
-        {/* Extras Cards */}
-        <div className="flex flex-col gap-2.5">
-          {EXTRAS_LIST.map((extra, idx) => {
-            const isSelected = selectedExtras.includes(extra.id);
-            return (
-              <motion.button
-                key={extra.id}
-                onClick={() => toggleExtra(extra.id)}
-                aria-pressed={isSelected}
-                aria-label={`${extra.name}, plus ₹${extra.price}`}
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.05 * idx, duration: 0.3 }}
-                className={`relative w-full flex items-center gap-4 px-4 py-4 text-left transition-all duration-300 overflow-hidden group ${
-                  isSelected
-                    ? 'bg-[#0B2118] shadow-[0_4px_24px_rgba(11,33,24,0.18)]'
-                    : 'bg-white border border-primary/10 hover:border-[#C9A24A]/40 hover:shadow-md'
-                }`}
-              >
-                {/* Animated glow strip on left edge */}
-                {isSelected && (
-                  <motion.div
-                    layoutId={`extra-strip-${extra.id}`}
-                    className="absolute left-0 top-0 bottom-0 w-1 bg-[#C9A24A]"
-                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                  />
-                )}
-
-                {/* Icon Container */}
-                <div className={`w-11 h-11 flex-shrink-0 flex items-center justify-center transition-all duration-300 ${
-                  isSelected
-                    ? 'bg-[#C9A24A]/20 border border-[#C9A24A]/30'
-                    : 'bg-primary/5 border border-primary/10 group-hover:border-[#C9A24A]/20'
-                }`}>
-                  <extra.Icon
-                    size={20}
-                    className={`transition-colors duration-300 ${isSelected ? 'text-[#86671C]' : 'text-primary/70 group-hover:text-primary/60'}`}
-                  />
-                </div>
-
-                {/* Label */}
-                <div className="flex-1 min-w-0">
-                  <p className={`text-sm font-bold tracking-wide transition-colors ${isSelected ? 'text-white' : 'text-primary'}`}>
-                    {extra.name}
-                  </p>
-                  <p className={`text-[10px] mt-0.5 transition-colors ${isSelected ? 'text-white/60' : 'text-primary/70'}`}>
-                    {extra.desc}
-                  </p>
-                </div>
-
-                {/* Price Badge — BOLD & READABLE */}
-                <div className={`flex-shrink-0 flex items-center justify-center px-3 py-1.5 transition-all duration-300 ${
-                  isSelected
-                    ? 'bg-[#C9A24A] shadow-[0_2px_10px_rgba(201,162,74,0.4)]'
-                    : 'border border-primary/15 bg-white group-hover:border-[#C9A24A]/30'
-                }`}>
-                  <span className={`font-serif text-base font-black tracking-wide ${
-                    isSelected ? 'text-[#0B2118]' : 'text-primary/70'
-                  }`}>
-                    +₹{extra.price}
-                  </span>
-                </div>
-
-                {/* Checkmark top-right corner */}
-                <AnimatePresence>
-                  {isSelected && (
-                    <motion.div
-                      key="check-corner"
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      exit={{ scale: 0, opacity: 0 }}
-                      transition={{ type: 'spring', stiffness: 500, damping: 25 }}
-                      className="absolute top-2 right-2 w-5 h-5 bg-[#C9A24A] flex items-center justify-center"
-                    >
-                      <IconCheck size={11} strokeWidth={3} className="text-white" />
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.button>
-            );
-          })}
-        </div>
-
-        {/* Live Extras Total Summary Bar */}
-        <AnimatePresence>
-          {selectedExtras.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, height: 0, marginTop: 0 }}
-              animate={{ opacity: 1, height: 'auto', marginTop: 12 }}
-              exit={{ opacity: 0, height: 0, marginTop: 0 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="overflow-hidden"
-            >
-              <div className="flex items-center justify-between bg-[#C9A24A]/10 border border-[#C9A24A]/30 px-4 py-3">
-                <div className="flex items-center gap-2">
-                  <motion.div
-                    animate={{ rotate: [0, 10, -10, 0] }}
-                    transition={{ duration: 0.4, delay: 0.1 }}
-                  >
-                    <IconCheck size={14} className="text-[#C9A24A]" strokeWidth={3} />
-                  </motion.div>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary/70">
-                    {selectedExtras.length} Extra{selectedExtras.length > 1 ? 's' : ''} Added
-                  </span>
-                </div>
-                <div className="flex items-baseline gap-1">
-                  <span className="text-[9px] font-bold uppercase tracking-widest text-primary/70">Extras Total</span>
-                  <span className="font-serif text-lg font-black text-[#7D6020]">+₹{extrasTotal}</span>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
-
+      <OptionGroup title="Make it extra" hint="Optional · Add any">
+        {EXTRAS_LIST.map((extra) => (
+          <OptionRow
+            key={extra.id}
+            type="checkbox" checked={selectedExtras.includes(extra.id)} onChange={() => toggleExtra(extra.id)}
+            icon={<extra.Icon size={30} className="text-[#0B2118]" />}
+            title={extra.name} desc={extra.desc}
+            price={<span className="text-[15px] font-semibold tabular-nums text-[#0B2118]">+₹{extra.price}</span>}
+          />
+        ))}
+      </OptionGroup>
 
       {/* ── QUANTITY + ADD BUTTON ─── */}
       {/* Phones: sticky order bar above the bottom navigation; desktop: inline */}
@@ -510,5 +271,60 @@ export function AddToCartBlock({ product }: { product: Product }) {
         </motion.button>
       </div>
     </div>
+  );
+}
+
+/* ── Option group + row (app-style customise list) ─────────────────────── */
+
+function OptionGroup({ title, hint, children }: { title: string; hint: string; children: React.ReactNode }) {
+  return (
+    <fieldset className="mb-5 overflow-hidden rounded-2xl border border-primary/10 bg-white">
+      <legend className="sr-only">{title}</legend>
+      <div aria-hidden="true" className="flex items-baseline justify-between border-b border-primary/10 px-4 py-3">
+        <span className="font-serif text-lg text-[#0B2118]">{title}</span>
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-primary/70">{hint}</span>
+      </div>
+      <div className="divide-y divide-primary/10">{children}</div>
+    </fieldset>
+  );
+}
+
+function OptionRow({
+  type, name, checked, onChange, icon, title, desc, price,
+}: {
+  type: "radio" | "checkbox";
+  name?: string;
+  checked: boolean;
+  onChange: () => void;
+  icon: React.ReactNode;
+  title: string;
+  desc: string;
+  price?: React.ReactNode;
+}) {
+  return (
+    <label
+      className={`flex min-h-[72px] cursor-pointer items-center gap-3.5 px-4 py-3 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-inset has-[:focus-visible]:ring-[#86671C] ${
+        checked ? "bg-[#C9A24A]/10" : "hover:bg-primary/[0.03]"
+      }`}
+    >
+      <input type={type} name={name} checked={checked} onChange={onChange} className="sr-only" />
+      <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-colors ${checked ? "bg-white shadow-sm" : "bg-[#F4EFE3]"}`}>
+        {icon}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[15px] font-semibold text-[#0B2118]">{title}</span>
+        <span className="block text-xs leading-snug text-primary/70">{desc}</span>
+      </span>
+      {price && <span className="shrink-0">{price}</span>}
+      {type === "radio" ? (
+        <span aria-hidden="true" className={`flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full border-2 transition-colors ${checked ? "border-[#1F6B40]" : "border-primary/30"}`}>
+          {checked && <span className="h-3 w-3 rounded-full bg-[#1F6B40]" />}
+        </span>
+      ) : (
+        <span aria-hidden="true" className={`flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-md border-2 transition-colors ${checked ? "border-[#1F6B40] bg-[#1F6B40]" : "border-primary/30 bg-white"}`}>
+          {checked && <IconCheck size={13} strokeWidth={3} className="text-white" />}
+        </span>
+      )}
+    </label>
   );
 }

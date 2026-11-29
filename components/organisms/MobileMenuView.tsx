@@ -16,7 +16,7 @@ import type { Product, Category } from "@/types";
  */
 
 // Navbar (~72px) + this sticky bar (~112px): where section headings should land when jumped to
-const STICKY_OFFSET = 190;
+const STICKY_OFFSET = 182;
 
 const categoryOf = (p: Product) =>
   (typeof p.category === "string" ? p.category : p.category?.name) || "More dishes";
@@ -90,9 +90,9 @@ export function MobileMenuView({ products, categories }: { products: Product[]; 
   };
 
   return (
-    <div className="pb-44">
+    <div className="pb-48">
       {/* Sticky toolbar: search + category chips */}
-      <div className="sticky top-[72px] z-30 -mx-4 border-b border-primary/10 bg-[#F8F4EA]/95 px-4 pb-3 pt-3 backdrop-blur-md">
+      <div className="sticky top-[64px] z-30 -mx-4 border-b border-primary/10 bg-[#F8F4EA]/95 px-4 pb-3 pt-3 backdrop-blur-md">
         <label className="relative block">
           <span className="sr-only">Search dishes</span>
           <IconSearch size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-primary/70" />
@@ -169,7 +169,7 @@ export function MobileMenuView({ products, categories }: { products: Product[]; 
         </section>
       ) : (
         groups.map((g) => (
-          <section key={g.id} id={g.id} aria-labelledby={`${g.id}-title`} className="scroll-mt-[190px] pt-7">
+          <section key={g.id} id={g.id} aria-labelledby={`${g.id}-title`} className="scroll-mt-[182px] pt-7">
             <h2 id={`${g.id}-title`} className="flex items-baseline justify-between font-serif text-2xl text-[#0B2118]">
               {g.name}
               <span className="font-sans text-xs font-semibold text-primary/70">

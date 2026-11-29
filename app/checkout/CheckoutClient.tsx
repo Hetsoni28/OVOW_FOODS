@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
+import { IconArrowLeft, IconShieldCheck } from "@/components/atoms/Icons";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCart } from "@/context/CartContext";
 import { buildUpiUri } from "@/lib/upi";
@@ -172,7 +174,27 @@ export function CheckoutClient() {
   if (items.length === 0 && step === 1) return <CheckoutEmptyState />;
 
   return (
-    <div className="min-h-screen bg-[#F9F6F0] pt-[84px] pb-32 md:pt-24">
+    <div className="min-h-screen bg-[#F9F6F0] pt-[68px] pb-32 md:pt-24">
+      {/* Phones: app-style checkout header (the site navbar is hidden here) */}
+      <header className="md:hidden fixed inset-x-0 top-0 z-50 flex h-14 items-center gap-1 border-b border-primary/10 bg-[#F9F6F0]/95 px-1 backdrop-blur-md">
+        {step === 1 ? (
+          <Link href="/menu" aria-label="Back to menu" className="flex h-11 w-11 items-center justify-center text-[#0B2118]">
+            <IconArrowLeft size={20} />
+          </Link>
+        ) : step < 4 ? (
+          <button type="button" onClick={() => setStep((s) => (s - 1) as 1 | 2 | 3)} aria-label="Back to previous step" className="flex h-11 w-11 items-center justify-center text-[#0B2118]">
+            <IconArrowLeft size={20} />
+          </button>
+        ) : (
+          <Link href="/" aria-label="Go to home" className="flex h-11 w-11 items-center justify-center text-[#0B2118]">
+            <IconArrowLeft size={20} />
+          </Link>
+        )}
+        <p className="flex-1 font-serif text-lg text-[#0B2118]">{step === 4 ? "Order placed" : "Checkout"}</p>
+        <span className="mr-3 flex items-center gap-1 text-[11px] font-semibold text-[#2E7D4F]">
+          <IconShieldCheck size={14} /> Secure
+        </span>
+      </header>
       <div className="max-w-5xl mx-auto px-3 md:px-8">
         <ProgressBar step={step} />
         
