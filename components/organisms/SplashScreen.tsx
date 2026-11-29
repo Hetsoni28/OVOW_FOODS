@@ -10,9 +10,9 @@ import { useDialog } from "@/hooks/useDialog";
          iris and the name spells out beneath it.
   Act 1  The crest rises and docks at the top; a lamp catches and flickers on
          over a dum matka sealed with atta.
-  Act 2  The visitor taps the pot (or it opens itself): the seal splits in gold,
-         steam and warm light pour out, "Khana taiyaar hai."
-  Exit   The whole screen lifts away like a lid, revealing the site.
+  Act 2  The visitor taps the pot (or it opens itself): the seal cracks in gold,
+         the lid lifts off and the biryani glows inside - "Khana taiyaar hai."
+  Exit   The camera dives into the pot and the site appears out of it.
 
   Runs once per browser session (sessionStorage "ovow_splash_seen").
   All motion lives in globals.css (.intro-*) and is driven by state classes on
@@ -99,14 +99,14 @@ export function SplashScreen() {
     // Drop the pre-hydration cover now so the wipe reveals the page beneath
     const cover = document.getElementById("splash-cover");
     if (cover) cover.style.display = "none";
-    later(finish, reduced() ? 450 : 1250);
+    later(finish, reduced() ? 450 : 1500);
   }, [finish]);
 
   const open = useCallback(() => {
     const p = phaseRef.current;
     if (p === "open" || p === "leave") return;
     setPhase("open");
-    later(leave, reduced() ? 1200 : 2400);
+    later(leave, reduced() ? 1200 : 2700);
   }, [leave]);
 
   // Light the lamp only once the crest has had its moment AND the photo is in
@@ -150,6 +150,14 @@ export function SplashScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mounted]);
 
+  // A little parallax: the lamp and the pot follow the pointer (mouse only)
+  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const el = e.currentTarget;
+    el.style.setProperty("--mx", ((e.clientX / window.innerWidth) * 2 - 1).toFixed(3));
+    el.style.setProperty("--my", ((e.clientY / window.innerHeight) * 2 - 1).toFixed(3));
+  };
+
   const dialogRef = useDialog<HTMLDivElement>(mounted && show, leave);
 
   if (!mounted || !show) return null;
@@ -171,6 +179,7 @@ export function SplashScreen() {
       aria-modal="true"
       aria-label="Welcome to OVOW FOODS"
       tabIndex={-1}
+      onPointerMove={onMove}
       className={`${cls} fixed inset-0 z-[9999] overflow-hidden bg-[#070D0A] text-white outline-none`}
     >
       <h2 tabIndex={-1} data-autofocus className="sr-only">Welcome to OVOW FOODS</h2>
@@ -181,24 +190,38 @@ export function SplashScreen() {
 
         {/* ── The pot ─────────────────────────────────────────── */}
         <div className="intro-stage">
-          <div aria-hidden="true" className="intro-photo">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/dum-biryani-poster.jpg"
-              alt=""
-              draggable={false}
-              onLoad={onPhoto}
-              ref={(el) => { if (el?.complete && el.naturalWidth) onPhoto(); }}
-            />
-          </div>
-          <div aria-hidden="true" className="intro-glow" />
+          <div className="intro-pot">
+            <div aria-hidden="true" className="intro-photo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/dum-biryani-poster.jpg"
+                alt=""
+                draggable={false}
+                onLoad={onPhoto}
+                ref={(el) => { if (el?.complete && el.naturalWidth) onPhoto(); }}
+              />
+            </div>
 
-          {/* The atta seal: a dotted guide that splits into a gold crack */}
-          <svg aria-hidden="true" viewBox="0 0 1280 720" className="intro-ring" preserveAspectRatio="xMidYMid meet">
-            <ellipse className="intro-ring-pulse" cx="644" cy="340" rx="338" ry="196" />
-            <ellipse className="intro-ring-dots" cx="644" cy="340" rx="338" ry="196" />
-            <ellipse className="intro-ring-crack" cx="644" cy="340" rx="338" ry="196" pathLength={1} />
-          </svg>
+            {/* What's under the lid: clay rim, dark depth, biryani catching the light */}
+            <div aria-hidden="true" className="intro-mouth">
+              <div className="intro-mouth-food" />
+            </div>
+
+            <div aria-hidden="true" className="intro-glow" />
+
+            {/* The lid with its atta ring: a copy of the photo cut to the lid, so it can lift off */}
+            <div aria-hidden="true" className="intro-lid">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/dum-biryani-poster.jpg" alt="" draggable={false} />
+            </div>
+
+            {/* The atta seal: a dotted guide that splits into a gold crack */}
+            <svg aria-hidden="true" viewBox="0 0 1280 720" className="intro-ring" preserveAspectRatio="xMidYMid meet">
+              <ellipse className="intro-ring-pulse" cx="644" cy="340" rx="338" ry="196" />
+              <ellipse className="intro-ring-dots" cx="644" cy="340" rx="338" ry="196" />
+              <ellipse className="intro-ring-crack" cx="644" cy="340" rx="338" ry="196" pathLength={1} />
+            </svg>
+          </div>
 
           {EMBERS.map((e, i) => (
             <span
