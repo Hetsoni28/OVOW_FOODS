@@ -69,12 +69,12 @@ export function HeroSection() {
                 <span aria-hidden="true" className="h-px w-6 shrink-0 bg-[#C9A24A] sm:w-10" />
                 Pure Vegetarian Cloud Kitchen · Ahmedabad
               </motion.span>
-              <span className="block overflow-hidden pb-[0.08em]">
+              <span className="block overflow-hidden pb-[0.3em] -mb-[0.22em]">
                 <motion.span initial="hidden" animate="visible" custom={0} variants={line} className="block text-[13vw] sm:text-7xl md:text-[5.5rem] xl:text-[7rem]">
                   Curating the
                 </motion.span>
               </span>
-              <span className="block overflow-hidden pb-[0.12em]">
+              <span className="block overflow-hidden pb-[0.45em] -mb-[0.33em]">
                 <motion.span initial="hidden" animate="visible" custom={1} variants={line} className="block text-[13vw] italic text-[#E9D9AE] sm:text-7xl md:text-[5.5rem] xl:text-[7rem]">
                   extraordinary.
                 </motion.span>
