@@ -1,357 +1,315 @@
 "use client";
 
-import { useState, useEffect, useLayoutEffect, useRef } from "react";
-import {
-  motion,
-  AnimatePresence,
-  useMotionValue,
-  useTransform,
-  animate,
-} from "framer-motion";
-import Image from "next/image";
-import { IconX } from "@/components/atoms/Icons";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useDialog } from "@/hooks/useDialog";
 
-/* ─── Letter-by-letter reveal ─── */
-function SplitText({
-  text,
-  delay = 0,
-  className = "",
-}: {
-  text: string;
-  delay?: number;
-  className?: string;
-}) {
-  return (
-    <span className={className} aria-label={text}>
-      {text.split("").map((char, i) => (
-        <motion.span
-          key={i}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            delay: delay + i * 0.05,
-            duration: 0.45,
-            ease: [0.16, 1, 0.3, 1],
-          }}
-          style={{ display: char === " " ? "inline" : "inline-block" }}
-        >
-          {char}
-        </motion.span>
-      ))}
-    </span>
-  );
+/*
+  Welcome intro — "Break the seal".
+
+  Act 0  The crest: a gold ring draws itself, the OVOW badge opens through an
+         iris and the name spells out beneath it.
+  Act 1  The crest rises and docks at the top; a lamp catches and flickers on
+         over a dum matka sealed with atta.
+  Act 2  The visitor taps the pot (or it opens itself): the seal splits in gold,
+         steam and warm light pour out, "Khana taiyaar hai."
+  Exit   The whole screen lifts away like a lid, revealing the site.
+
+  Runs once per browser session (sessionStorage "ovow_splash_seen").
+  All motion lives in globals.css (.intro-*) and is driven by state classes on
+  the root, so it stays light on phones and is calm for reduced motion.
+*/
+
+type Phase = "crest" | "lit" | "ready" | "open" | "leave";
+const ORDER: Phase[] = ["crest", "lit", "ready", "open", "leave"];
+
+const CREST_MS = 2600; // how long the crest holds before the lamp catches
+const LIGHT_MS = 2400; // flicker → room fully lit
+const AUTO_OPEN_MS = 6000; // if nobody taps, the pot opens itself
+const HARD_STOP_MS = 24000; // never trap anyone behind the intro
+
+const WORDMARK = "OVOW FOODS";
+
+// Embers drifting up off the lid — fixed values so server and client agree
+const EMBERS = [
+  { x: 38, y: 40, t: 4.6, d: 0.0, dx: -14 },
+  { x: 44, y: 36, t: 5.4, d: 1.3, dx: 10 },
+  { x: 49, y: 33, t: 4.2, d: 0.6, dx: -6 },
+  { x: 53, y: 35, t: 6.0, d: 2.1, dx: 16 },
+  { x: 58, y: 38, t: 4.9, d: 0.9, dx: -10 },
+  { x: 63, y: 42, t: 5.6, d: 2.8, dx: 8 },
+  { x: 41, y: 45, t: 6.4, d: 3.4, dx: 12 },
+  { x: 60, y: 46, t: 4.4, d: 1.8, dx: -16 },
+  { x: 47, y: 41, t: 5.1, d: 3.9, dx: 6 },
+  { x: 55, y: 30, t: 6.8, d: 0.3, dx: -8 },
+];
+
+// Steam escaping from the broken seal, all the way round the rim (x/y in % of the photo)
+const STEAM = [
+  { x: 50, y: 22, d: 0.2, dx: -10, s: 1.2 },
+  { x: 33, y: 30, d: 0.3, dx: -50, s: 1 },
+  { x: 67, y: 30, d: 0.35, dx: 44, s: 1 },
+  { x: 41, y: 24, d: 0.55, dx: -28, s: 1.1 },
+  { x: 59, y: 25, d: 0.6, dx: 30, s: 1.15 },
+  { x: 27, y: 40, d: 0.8, dx: -60, s: 0.9 },
+  { x: 73, y: 40, d: 0.85, dx: 62, s: 0.9 },
+  { x: 50, y: 30, d: 1.05, dx: 14, s: 1.5 },
+];
+
+// The crest greets you by the hour in Ahmedabad (the kitchen is open till 4 am)
+function greeting(): string {
+  let h = new Date().getHours();
+  try {
+    h = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Kolkata" }).format(new Date()));
+  } catch {}
+  if (h < 4) return "Late-night craving? We’re open till 4";
+  if (h < 12) return "Suprabhat, Ahmedabad";
+  if (h < 16) return "Namaste, Ahmedabad";
+  if (h < 20) return "Shubh sandhya, Ahmedabad";
+  return "Dinner time, Ahmedabad";
 }
 
+const v = (name: string, value: string | number) => ({ [name]: value }) as React.CSSProperties;
+
 export function SplashScreen() {
-  const [showSplash, setShowSplash] = useState(true);
-  const [isMounted, setIsMounted] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-  const [phase, setPhase] = useState<"brand" | "video">("brand");
-  const [logoVisible, setLogoVisible] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  // Tracks whether video has started playing so safety net won't kill it mid-play
-  const videoStartedRef = useRef(false);
-  // Cleanup ref for canplay listener
-  const canPlayCleanupRef = useRef<(() => void) | null>(null);
+  const [show, setShow] = useState(true);
+  const [mounted, setMounted] = useState(false);
+  const [phase, setPhase] = useState<Phase>("crest");
+  const timers = useRef<number[]>([]);
+  const phaseRef = useRef<Phase>("crest");
+  phaseRef.current = phase;
+  const photoReady = useRef(false);
+  const crestDone = useRef(false);
 
-  const progress = useMotionValue(0);
-  const progressWidth = useTransform(progress, [0, 1], ["0%", "100%"]);
+  const later = (fn: () => void, ms: number) => {
+    timers.current.push(window.setTimeout(fn, ms));
+  };
+  const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Fires before paint — zero flash for returning users
+  const finish = useCallback(() => {
+    try { sessionStorage.setItem("ovow_splash_seen", "true"); } catch {}
+    const cover = document.getElementById("splash-cover");
+    if (cover) cover.style.display = "none";
+    document.body.style.overflow = "";
+    setShow(false);
+  }, []);
+
+  const leave = useCallback(() => {
+    if (phaseRef.current === "leave") return;
+    setPhase("leave");
+    // Drop the pre-hydration cover now so the wipe reveals the page beneath
+    const cover = document.getElementById("splash-cover");
+    if (cover) cover.style.display = "none";
+    later(finish, reduced() ? 450 : 1250);
+  }, [finish]);
+
+  const open = useCallback(() => {
+    const p = phaseRef.current;
+    if (p === "open" || p === "leave") return;
+    setPhase("open");
+    later(leave, reduced() ? 1200 : 2400);
+  }, [leave]);
+
+  // Light the lamp only once the crest has had its moment AND the photo is in
+  const lightUp = useCallback(() => {
+    if (!photoReady.current || !crestDone.current || phaseRef.current !== "crest") return;
+    setPhase("lit");
+    const lightMs = reduced() ? 600 : LIGHT_MS;
+    later(() => setPhase((p) => (p === "lit" ? "ready" : p)), lightMs);
+    later(() => { if (phaseRef.current === "ready") open(); }, lightMs + AUTO_OPEN_MS);
+  }, [open]);
+
+  const onPhoto = useCallback(() => {
+    photoReady.current = true;
+    lightUp();
+  }, [lightUp]);
+
+  // Returning visitor this session: hide before first paint
   useLayoutEffect(() => {
-    const seen = sessionStorage.getItem("ovow_splash_seen");
+    let seen = false;
+    try { seen = !!sessionStorage.getItem("ovow_splash_seen"); } catch {}
     if (seen) {
       const cover = document.getElementById("splash-cover");
       if (cover) cover.style.display = "none";
-      setShowSplash(false);
+      setShow(false);
       return;
     }
     document.body.style.overflow = "hidden";
   }, []);
 
   useEffect(() => {
-    setIsMounted(true);
-    setIsMobile(window.innerWidth < 768);
-
-    // Skip all timers for returning users — splash was already seen
-    const seen = sessionStorage.getItem("ovow_splash_seen");
-    if (seen) return;
-
-    // Force iOS to start buffering in the background (since preload="metadata")
-    // This allows `canplay` to eventually fire without blocking initial page load
-    if (videoRef.current) {
-      videoRef.current.load();
-    }
-
-    const t1 = setTimeout(() => setLogoVisible(true), 150);
-
-    const t2 = setTimeout(() => {
-      const v = videoRef.current;
-      if (!v) return;
-
-      const tryPlay = () => {
-        videoStartedRef.current = true;
-        setPhase("video");
-        v.play().catch(() => handleSplashEnd());
-      };
-
-      if (v.readyState >= 2) {
-        // Video already buffered enough — play immediately
-        tryPlay();
-      } else {
-        // Video still loading — keep brand screen visible and wait for it
-        // As soon as it's ready, switch to video phase and play
-        const onCanPlay = () => {
-          v.removeEventListener("canplay", onCanPlay);
-          canPlayCleanupRef.current = null;
-          tryPlay();
-        };
-        v.addEventListener("canplay", onCanPlay);
-        canPlayCleanupRef.current = () => v.removeEventListener("canplay", onCanPlay);
-      }
-    }, 2800);
-
-    // Safety net: only fires if video NEVER started playing within 10s
-    // If video is playing, onEnded handles the exit naturally
-    const t3 = setTimeout(() => {
-      if (!videoStartedRef.current) {
-        canPlayCleanupRef.current?.(); // cancel pending listener
-        handleSplashEnd();
-      }
-    }, 10000);
-
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
-      canPlayCleanupRef.current?.();
-    };
+    setMounted(true);
+    const t = timers.current;
+    return () => t.forEach(clearTimeout);
   }, []);
 
-  const handleTimeUpdate = () => {
-    const v = videoRef.current;
-    if (v && v.duration) progress.set(v.currentTime / v.duration);
-  };
+  useEffect(() => {
+    if (!mounted || !show) return;
+    later(() => { crestDone.current = true; lightUp(); }, reduced() ? 1200 : CREST_MS);
+    later(() => { photoReady.current = true; lightUp(); }, 5000); // slow network: go anyway
+    later(leave, HARD_STOP_MS);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mounted]);
 
-  const handleSplashEnd = () => {
-    animate(progress, 1, { duration: 0.3 });
-    setTimeout(() => {
-      setShowSplash(false);
-      sessionStorage.setItem("ovow_splash_seen", "true");
-      const cover = document.getElementById("splash-cover");
-      if (cover) cover.style.display = "none";
-      // Remove overflow lock cleanly so Lenis scroll is not disrupted
-      document.body.style.overflow = "";
-    }, 300);
-  };
+  const dialogRef = useDialog<HTMLDivElement>(mounted && show, leave);
 
-  // Before JS hydrates: splash-cover (green bg in layout.tsx) covers the page.
-  // We return null here — no static logo — so the logo only shows ONCE in the animation.
-  if (!isMounted) return null;
+  if (!mounted || !show) return null;
 
-  // Logo size: smaller on mobile to fit all screens including iPhone SE
-  const logoSize = isMobile ? 150 : 190;
+  const at = ORDER.indexOf(phase);
+  const opened = at >= 3;
+  const cls = [
+    "intro-root",
+    at >= 1 && "is-lit",
+    at >= 2 && "is-ready",
+    opened && "is-open",
+    at >= 4 && "is-leave",
+  ].filter(Boolean).join(" ");
 
   return (
-    <AnimatePresence>
-      {showSplash && (
-        <motion.div
-          key="splash"
-          initial={{ opacity: 1 }}
-          // Safari-safe exit: opacity only, no filter/scale
-          exit={{ opacity: 0, transition: { duration: 1.1, ease: [0.76, 0, 0.24, 1] } }}
-          className="fixed inset-0 z-[9999] overflow-hidden"
-          style={{ willChange: "opacity" }}
-        >
-          {/* ══ PHASE 1: BRAND SCREEN ══ */}
-          <AnimatePresence>
-            {phase === "brand" && (
-              <motion.div
-                key="brand"
-                initial={{ opacity: 1 }}
-                exit={{ opacity: 0, transition: { duration: 0.8, ease: "easeInOut" } }}
-                className="absolute inset-0 flex flex-col items-center justify-center"
-                style={{ backgroundColor: "#0d2d20", gap: isMobile ? "16px" : "24px" }}
-              >
-                {/* Radial glow — GPU-accelerated via transform only */}
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.6 }}
-                  animate={{ opacity: logoVisible ? 0.3 : 0, scale: logoVisible ? 1.2 : 0.6 }}
-                  transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute rounded-full pointer-events-none"
-                  style={{
-                    width: isMobile ? "280px" : "420px",
-                    height: isMobile ? "280px" : "420px",
-                    background: "radial-gradient(circle, #c9a24a 0%, transparent 70%)",
-                    willChange: "transform, opacity",
-                  }}
-                />
+    <div
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Welcome to OVOW FOODS"
+      tabIndex={-1}
+      className={`${cls} fixed inset-0 z-[9999] overflow-hidden bg-[#070D0A] text-white outline-none`}
+    >
+      <h2 tabIndex={-1} data-autofocus className="sr-only">Welcome to OVOW FOODS</h2>
 
-                {/* Expanding ring — uses transform only (no opacity array) */}
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.85 }}
-                  animate={logoVisible
-                    ? { opacity: [0, 0.2, 0], scale: [0.85, 1.7, 1.9] }
-                    : { opacity: 0, scale: 0.85 }
-                  }
-                  transition={{
-                    duration: 2.2,
-                    ease: "easeOut",
-                    delay: 0.4,
-                    repeat: Infinity,
-                    repeatDelay: 1.2,
-                    times: [0, 0.4, 1],
-                  }}
-                  className="absolute rounded-full pointer-events-none"
-                  style={{
-                    width: isMobile ? "170px" : "220px",
-                    height: isMobile ? "170px" : "220px",
-                    border: "1px solid rgba(201,162,74,0.4)",
-                    willChange: "transform, opacity",
-                  }}
-                />
+      <div className="intro-inner absolute inset-0">
+        {/* Lamplight falling from above */}
+        <div aria-hidden="true" className="intro-cone" />
 
-                {/* Logo — NO filter animation (causes iOS conflict), use opacity+scale only */}
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.72 }}
-                  animate={{
-                    opacity: logoVisible ? 1 : 0,
-                    scale: logoVisible ? 1 : 0.72,
-                  }}
-                  transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.05 }}
-                  className="relative z-10"
-                  style={{
-                    willChange: "transform, opacity",
-                    // Safe box-shadow glow instead of filter (works on all browsers)
-                    borderRadius: "50%",
-                    boxShadow: logoVisible
-                      ? "0 0 40px 8px rgba(201,162,74,0.35), 0 0 80px 20px rgba(201,162,74,0.15)"
-                      : "none",
-                  }}
-                >
-                  <Image
-                    src="/logo/ovow-foods-logo.png"
-                    alt="OVOW FOODS"
-                    width={logoSize}
-                    height={logoSize}
-                    priority
-                    className="object-contain rounded-full"
-                  />
-                </motion.div>
+        {/* ── The pot ─────────────────────────────────────────── */}
+        <div className="intro-stage">
+          <div aria-hidden="true" className="intro-photo">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/dum-biryani-poster.jpg"
+              alt=""
+              draggable={false}
+              onLoad={onPhoto}
+              ref={(el) => { if (el?.complete && el.naturalWidth) onPhoto(); }}
+            />
+          </div>
+          <div aria-hidden="true" className="intro-glow" />
 
-                {/* Gold divider line */}
-                <motion.div
-                  initial={{ scaleX: 0, opacity: 0 }}
-                  animate={{
-                    scaleX: logoVisible ? 1 : 0,
-                    opacity: logoVisible ? 1 : 0,
-                  }}
-                  transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.65 }}
-                  className="relative z-10 h-px origin-center"
-                  style={{
-                    width: isMobile ? "100px" : "128px",
-                    background: "linear-gradient(to right, transparent, #c9a24a, transparent)",
-                    willChange: "transform, opacity",
-                  }}
-                />
+          {/* The atta seal: a dotted guide that splits into a gold crack */}
+          <svg aria-hidden="true" viewBox="0 0 1280 720" className="intro-ring" preserveAspectRatio="xMidYMid meet">
+            <ellipse className="intro-ring-pulse" cx="644" cy="340" rx="338" ry="196" />
+            <ellipse className="intro-ring-dots" cx="644" cy="340" rx="338" ry="196" />
+            <ellipse className="intro-ring-crack" cx="644" cy="340" rx="338" ry="196" pathLength={1} />
+          </svg>
 
-                {/* Brand text */}
-                {logoVisible && (
-                  <div className="relative z-10 flex flex-col items-center gap-2">
-                    <SplitText
-                      text="OVOW FOODS"
-                      delay={0.75}
-                      className={`font-bold tracking-[0.45em] text-amber-400 ${
-                        isMobile ? "text-[11px]" : "text-[13px]"
-                      }`}
-                    />
-                    <motion.p
-                      initial={{ opacity: 0, y: 5 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 1.55, duration: 0.7, ease: "easeOut" }}
-                      className={`tracking-[0.28em] text-white/60 uppercase font-light ${
-                        isMobile ? "text-[7px]" : "text-[9px]"
-                      }`}
-                    >
-                      Taste the WOW. Experience OVOW.
-                    </motion.p>
-                  </div>
-                )}
-              </motion.div>
-            )}
-          </AnimatePresence>
+          {EMBERS.map((e, i) => (
+            <span
+              key={i}
+              aria-hidden="true"
+              className="intro-ember"
+              style={{ left: `${e.x}%`, top: `${e.y}%`, ...v("--t", `${e.t}s`), ...v("--d", `${e.d}s`), ...v("--dx", `${e.dx}px`) }}
+            />
+          ))}
 
-          {/* ══ PHASE 2: VIDEO ══ */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: phase === "video" ? 1 : 0 }}
-            transition={{ duration: 0.9, ease: "easeInOut" }}
-            className="absolute inset-0"
-            style={{ willChange: "opacity" }}
-          >
-            <video
-              ref={videoRef}
-              autoPlay={false}
-              muted
-              playsInline
-              preload="metadata"
-              onTimeUpdate={handleTimeUpdate}
-              onEnded={handleSplashEnd}
-              onError={handleSplashEnd}
-              onStalled={() => {
-                // Video stalled (slow network) — end splash after short wait
-                setTimeout(handleSplashEnd, 1200);
-              }}
-              className="w-full h-full object-cover"
-            >
-              {isMobile ? (
-                <source src="/videos/logo-cinematic-mobile.mp4" type="video/mp4" />
-              ) : (
-                <source src="/videos/logo-cinematic.mp4" type="video/mp4" />
-              )}
-            </video>
-          </motion.div>
+          <div aria-hidden="true" className="intro-beam" />
+          <div aria-hidden="true" className="intro-flare" />
+          {STEAM.map((s, i) => (
+            <span
+              key={i}
+              aria-hidden="true"
+              className="intro-steam"
+              style={{ left: `${s.x}%`, top: `${s.y}%`, ...v("--d", `${s.d}s`), ...v("--dx", `${s.dx}px`), ...v("--s", s.s) }}
+            />
+          ))}
 
-          {/* ══ SKIP BUTTON ══ */}
-          <AnimatePresence>
-            {phase === "video" && (
-              <motion.button
-                key="skip"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 2, duration: 0.7 }}
-                onClick={handleSplashEnd}
-                className="absolute top-6 right-6 md:top-8 md:right-8 z-[10000] text-white/60 hover:text-white/90 transition-all duration-300 flex items-center gap-2 bg-white/5 hover:bg-white/10 px-4 py-2 md:px-5 md:py-2.5 rounded-full text-[9px] md:text-[10px] tracking-[0.2em] uppercase font-semibold backdrop-blur-lg border border-white/5 hover:border-white/20"
-              >
-                Skip <IconX size={12} strokeWidth={2.5} />
-              </motion.button>
-            )}
-          </AnimatePresence>
+          <button
+            type="button"
+            onClick={open}
+            disabled={at < 1 || opened}
+            aria-label="Break the seal and enter OVOW FOODS"
+            className="intro-hit"
+          />
+        </div>
 
-          {/* ══ PROGRESS BAR ══ */}
-          <AnimatePresence>
-            {phase === "video" && (
-              <motion.div
-                key="progress"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.4 }}
-                className="absolute bottom-0 left-0 right-0 h-[2px] z-[10000]"
-                style={{ backgroundColor: "rgba(255,255,255,0.08)" }}
-              >
-                <motion.div
-                  className="h-full"
-                  style={{
-                    width: progressWidth,
-                    background: "linear-gradient(to right, #92400e, #c9a24a, #fde68a, #c9a24a)",
-                    willChange: "width",
-                  }}
-                />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        {/* ── The crest: centre stage first, then docks at the top ── */}
+        <div aria-hidden="true" className="intro-crest">
+          <div className="intro-crest-glow" />
+          <svg viewBox="0 0 200 200" className="intro-crest-rings">
+            <circle className="intro-crest-ring" cx="100" cy="100" r="97" pathLength={1} />
+            <circle className="intro-crest-ticks" cx="100" cy="100" r="91" />
+          </svg>
+          <div className="intro-crest-badge">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo/ovow-foods-logo.png" alt="" draggable={false} />
+          </div>
+        </div>
+
+        <div aria-hidden="true" className="intro-wordmark">
+          <p className="font-serif text-[22px] tracking-[0.34em] text-[#F4EFE3] md:text-[26px]">
+            {WORDMARK.split("").map((ch, i) => (
+              <span key={i} className="intro-char" style={v("--i", i)}>{ch === " " ? " " : ch}</span>
+            ))}
+          </p>
+          <span className="intro-rule" />
+          <p className="intro-tag text-[10px] font-semibold uppercase tracking-[0.32em] text-[#C9A24A] md:text-[11px]">
+            {greeting()}
+          </p>
+        </div>
+
+        {/* ── Words ───────────────────────────────────────────── */}
+        <div className="intro-copy pointer-events-none absolute inset-x-0 top-0 z-[4] px-6 pt-[max(100px,13vh)] text-center lg:inset-y-0 lg:flex lg:flex-col lg:justify-center lg:px-0 lg:pt-0 lg:text-left">
+          <div className="lg:ml-[max(56px,calc((100vw-1180px)/2))] lg:max-w-[34rem]">
+            <p className="intro-fade intro-fade--lit font-sans text-[10px] font-semibold uppercase tracking-[0.3em] text-[#C9A24A] md:text-[11px]" style={v("--d", "0.5s")}>
+              <span className="lg:hidden">The house signature</span>
+              <span className="hidden lg:inline-flex lg:items-center lg:gap-3"><span className="h-px w-10 bg-[#C9A24A]" />The house signature · Dum Matka</span>
+            </p>
+
+            <div className="intro-heads mt-4 font-serif text-[12.5vw] font-normal leading-[0.98] tracking-[-0.02em] sm:text-6xl lg:text-[4rem] xl:text-[4.25rem]">
+              <p className="intro-head intro-a" aria-hidden={opened}>
+                <span className="intro-line"><span style={v("--d", "0.6s")}>Something slow</span></span>
+                <span className="intro-line"><span className="italic text-[#E9D9AE]" style={v("--d", "0.75s")}>is on the fire.</span></span>
+              </p>
+              <p className="intro-head intro-b" aria-hidden={!opened} aria-live="polite">
+                <span className="intro-line"><span style={v("--d", "0s")}>Khana</span></span>
+                <span className="intro-line"><span className="italic text-[#E9D9AE]" style={v("--d", "0.12s")}>taiyaar hai.</span></span>
+              </p>
+            </div>
+
+            <div className="intro-subs mt-5 text-[15px] leading-relaxed text-white/75 md:text-base">
+              <p className="intro-sub intro-sub-a intro-fade intro-fade--lit mx-auto max-w-[20rem] lg:mx-0 lg:max-w-sm" style={v("--d", "1.15s")}>
+                Every matka is sealed with atta and left on dum. Nothing rushed, nothing from a packet.
+              </p>
+              <p className="intro-sub intro-sub-b mx-auto max-w-[20rem] lg:mx-0 lg:max-w-sm">
+                Fresh off the dum, just for you. Come on in.
+              </p>
+            </div>
+
+            <p className="intro-prompt intro-fade intro-fade--ready mt-10 hidden items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-[#E9D9AE] lg:flex">
+              <span aria-hidden="true" className="intro-prompt-dot" />
+              Click the matka to break the seal
+            </p>
+          </div>
+        </div>
+
+        <p className="intro-prompt intro-fade intro-fade--ready pointer-events-none absolute inset-x-0 bottom-[calc(30px+env(safe-area-inset-bottom))] z-[4] flex items-center justify-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E9D9AE] lg:hidden">
+          <span aria-hidden="true" className="intro-prompt-dot" />
+          Tap the matka to break the seal
+        </p>
+
+        <p aria-hidden="true" className="intro-fade intro-fade--ready pointer-events-none absolute bottom-8 left-[max(56px,calc((100vw-1180px)/2))] z-[4] hidden font-serif text-sm text-white/55 lg:block">
+          <span className="italic text-[#C9A24A]">Fig. 1</span>&nbsp; Dum matka, sealed with atta
+        </p>
+      </div>
+
+      {/* Film grain + the quiet countdown before the pot opens itself */}
+      <div aria-hidden="true" className="intro-noise" />
+      <div aria-hidden="true" className="intro-timer" style={v("--auto", `${AUTO_OPEN_MS}ms`)} />
+
+      <button
+        type="button"
+        onClick={leave}
+        className="intro-skip absolute right-3 top-[calc(12px+env(safe-area-inset-top))] z-[7] min-h-[44px] rounded-full px-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E9D9AE] md:right-8 md:top-7"
+      >
+        Skip intro
+      </button>
+    </div>
   );
 }

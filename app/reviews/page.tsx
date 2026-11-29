@@ -27,7 +27,7 @@ export default async function ReviewsPage() {
   const reviews = await client.fetch<Review[]>(APPROVED_REVIEWS_QUERY);
 
   return (
-    <div className="min-h-screen bg-[#F9F6F0] pt-32 pb-24 text-primary">
+    <div className="min-h-screen bg-[#F9F6F0] pt-4 pb-24 md:pt-32 text-primary">
       <div className="container-x">
         <ReviewsClient reviews={reviews} />
       </div>

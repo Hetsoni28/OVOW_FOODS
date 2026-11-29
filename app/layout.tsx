@@ -109,7 +109,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             bottom: 0,
             left: 0,
             zIndex: 9998,
-            backgroundColor: "#0d2d20",
+            backgroundColor: "#070D0A",
             pointerEvents: "none",
           }}
         />

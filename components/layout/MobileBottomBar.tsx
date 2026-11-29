@@ -42,7 +42,11 @@ export function MobileBottomBar() {
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (latest) => {
     const previous = scrollY.getPrevious() ?? 0;
-    if (latest > 50) {
+    // Always show the bar at the very end of the page so the footer never ends in a blank strip
+    const nearEnd = window.innerHeight + latest >= document.documentElement.scrollHeight - 140;
+    if (nearEnd) {
+      setHidden(false);
+    } else if (latest > 50) {
       if (latest > previous) setHidden(true);
       else if (latest < previous) setHidden(false);
     } else {

@@ -19,45 +19,56 @@ type Review = {
 export function ReviewsClient({ reviews }: { reviews: Review[] }) {
   return (
     <>
-      <div className="grid lg:grid-cols-12 gap-12 lg:gap-20 items-start mt-10">
-        
-        {/* Left Column: Sticky Header & Form */}
-        <div className="lg:col-span-5 lg:sticky lg:top-32 flex flex-col gap-10">
+      {/* Phones: header → reviews → form. Desktop: header + form on the left, reviews on the right.
+          min-w-0 on every grid item stops the swipe row of Google reviews from stretching the column
+          (and the whole page) to the width of all its cards. */}
+      <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-x-20 lg:gap-y-10 md:mt-10">
+
+        {/* Header */}
+        <motion.div
+          variants={staggerFast}
+          initial="hidden"
+          animate="visible"
+          className="min-w-0 lg:col-span-5 lg:row-start-1"
+        >
+          <motion.h1 variants={fadeUp} className="font-serif text-[2.6rem] leading-[1.05] md:text-6xl md:leading-tight mb-4 md:mb-6">
+            <span className="block font-sans text-[11px] md:text-xs uppercase tracking-widest text-[#2E7D4F] font-bold mb-3 md:mb-4">
+              OVOW FOODS Customer Reviews · Real Food. Real Love.
+            </span>
+            What our guests say.
+          </motion.h1>
+          <motion.p variants={fadeUp} className="text-primary/70">
+            Join hundreds of satisfied guests and discover the ultimate premium vegetarian dining experience at home.
+          </motion.p>
+        </motion.div>
+
+        {/* Leave a review — after the reviews on phones, under the header on desktop */}
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          className="order-last min-w-0 rounded-2xl border border-primary/10 bg-white p-5 md:p-8 lg:order-none lg:col-span-5 lg:row-start-2 lg:sticky lg:top-28"
+        >
+          <ReviewForm />
+        </motion.div>
+
+        {/* Reviews */}
+        <div className="min-w-0 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
+          <GoogleReviewsSection variant="page" />
+          {reviews.length > 0 && (
+          <>
+          <h2 className="mb-5 font-serif text-3xl text-[#0B2118]">From our website</h2>
           <motion.div
             variants={staggerFast}
             initial="hidden"
             animate="visible"
-          >
-            <motion.h1 variants={fadeUp} className="font-serif text-5xl md:text-6xl leading-tight mb-6">
-              <span className="block font-sans text-xs uppercase tracking-widest text-[#2E7D4F] font-bold mb-4">
-                OVOW FOODS Customer Reviews · Real Food. Real Love.
-              </span>
-              What our guests say.
-            </motion.h1>
-            <motion.p variants={fadeUp} className="text-primary/70 mb-10">
-              Join hundreds of satisfied guests and discover the ultimate premium vegetarian dining experience at home.
-            </motion.p>
-          </motion.div>
-
-          <motion.div variants={fadeUp} initial="hidden" animate="visible">
-            <ReviewForm />
-          </motion.div>
-        </div>
-
-        {/* Right Column: Reviews Grid */}
-        <div className="lg:col-span-7">
-          <GoogleReviewsSection variant="page" />
-          <motion.div 
-            variants={staggerFast}
-            initial="hidden"
-            animate="visible"
-            className="grid sm:grid-cols-2 gap-6"
+            className="grid sm:grid-cols-2 gap-4 md:gap-6"
           >
             {reviews.map((review) => (
               <motion.div
                 key={review._id}
                 variants={fadeUp}
-                className="relative bg-white p-8 border border-primary/10 shadow-sm hover:shadow-xl transition-all duration-500 group overflow-hidden flex flex-col justify-between"
+                className="relative bg-white p-5 md:p-8 rounded-2xl border border-primary/10 shadow-sm hover:shadow-xl transition-all duration-500 group overflow-hidden flex flex-col justify-between"
               >
                 {/* Decorative Quote Mark */}
                 <div className="absolute -top-6 -right-2 text-primary/[0.03] font-serif text-[140px] leading-none group-hover:text-primary/[0.05] transition-colors duration-500 select-none">
@@ -73,7 +84,7 @@ export function ReviewsClient({ reviews }: { reviews: Review[] }) {
                       <IconStar key={`empty-${idx}`} size={14} className="text-[#C9A24A]/30" />
                     ))}
                   </div>
-                  <p className="font-serif text-xl md:text-2xl leading-relaxed mb-8 text-primary/90">
+                  <p className="font-serif text-lg md:text-2xl leading-relaxed mb-6 md:mb-8 text-primary/90">
                     "{review.comment}"
                   </p>
                 </div>
@@ -84,12 +95,9 @@ export function ReviewsClient({ reviews }: { reviews: Review[] }) {
                 </div>
               </motion.div>
             ))}
-            {reviews.length === 0 && (
-              <div className="col-span-full text-center text-primary/70 py-20 bg-white border border-primary/10">
-                No reviews published yet. Be the first to leave one!
-              </div>
-            )}
           </motion.div>
+          </>
+          )}
         </div>
       </div>
 

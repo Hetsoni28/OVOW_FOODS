@@ -36,7 +36,7 @@ export function Footer() {
   const { value, count } = COMPANY_CONFIG.googleRating;
 
   return (
-    <footer className="mt-auto bg-[#123B2A] pb-24 text-white md:pb-0">
+    <footer className="mt-auto bg-[#123B2A] text-white">
       {/* ── Order strip ─────────────────────────────────────────────── */}
       <div className="border-b border-white/10">
         <div className="container-x flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between md:py-12">
@@ -178,7 +178,7 @@ export function Footer() {
       </div>
 
       {/* ── Bottom bar ──────────────────────────────────────────────── */}
-      <div className="border-t border-white/10 bg-[#0F3324]">
+      <div className="border-t border-white/10 bg-[#0F3324] pb-[calc(64px+env(safe-area-inset-bottom))] md:pb-0">
         <div className="container-x flex flex-col gap-4 py-6 text-xs text-white/60 md:flex-row md:items-center md:justify-between">
           <p>&copy; {new Date().getFullYear()} OVOW FOODS. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
