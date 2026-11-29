@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { IconArrowRight } from "@/components/atoms/Icons";
-import { SectionLabel } from "@/components/molecules/SectionLabel";
 import { fadeUp, stagger } from "@/lib/animations";
 
 export function CraftSection() {
@@ -18,8 +17,7 @@ export function CraftSection() {
           variants={stagger}
         >
           <motion.div variants={fadeUp}>
-            <SectionLabel index="05">Behind the craft</SectionLabel>
-            <h2 className="mt-6 font-serif text-5xl leading-[1] tracking-[-0.02em] text-[#0B2118] md:text-7xl">
+            <h2 className="font-serif text-5xl leading-[1] tracking-[-0.02em] text-[#0B2118] md:text-7xl">
               Small things, <em className="text-[#86671C]">done right</em>
             </h2>
           </motion.div>

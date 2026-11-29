@@ -11,7 +11,12 @@ export const COMPANY_CONFIG = {
   upiId: process.env.NEXT_PUBLIC_UPI_ID || "your-upi-id@bank",
   instagram: "https://instagram.com/ovowfoods",
   facebook: "https://www.facebook.com/share/1EWiUiZRps/",
-  address: "Ahmedabad, Gujarat",
+  // Matches the Google Business Profile exactly (name / address consistency helps local SEO)
+  address: "Near 13, Ghatlodiya, Ahmedabad, Gujarat 380061",
+  streetAddress: "Near 13, Ghatlodiya",
+  postalCode: "380061",
+  // Shown on the site only — Google's rules forbid adding your own Google rating to structured data
+  googleRating: { value: 4.9, count: 69 },
   // Google Maps listing (Google Business Profile) — exact kitchen location
   geo: { lat: 23.0825152, lng: 72.5397071 },
   mapsUrl: "https://maps.google.com/?cid=13937427341773247930",

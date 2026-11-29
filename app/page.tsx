@@ -5,6 +5,7 @@ import { SignatureDishSection } from "@/components/organisms/SignatureDishSectio
 import { VideoReelSection } from "@/components/organisms/VideoReelSection";
 import { CraftSection } from "@/components/organisms/CraftSection";
 import { CtaSection } from "@/components/organisms/CtaSection";
+import { GoogleReviewsSection } from "@/components/organisms/GoogleReviewsSection";
 import { LiveDispatchTicker } from "@/components/organisms/LiveDispatchTicker";
 import { client } from "@/sanity/lib/client";
 import { RECENT_ORDER_EVENTS_QUERY } from "@/sanity/lib/queries";
@@ -15,7 +16,7 @@ import { cmsPageMetadata } from "@/lib/pageSeo";
 export function generateMetadata(): Promise<Metadata> {
   return cmsPageMetadata("home", {
     title: "OVOW FOODS – Pure Vegetarian Food Delivery in Ahmedabad",
-    description: "Premium 100% pure vegetarian cloud kitchen in Ahmedabad. Heritage recipes, Dum Matka Biryani, paneer specials & comfort meals — order online for fresh delivery.",
+    description: "100% pure veg premium cloud kitchen in Ghatlodiya, Ahmedabad — Dum Matka Biryani, Paneer Makhmali, Dal Makhani with ghar jaisa swaad. Delivery or takeaway.",
     path: "/",
     absoluteTitle: true,
   });
@@ -59,6 +60,7 @@ export default async function Home() {
       <SignatureDishSection />
       <VideoReelSection />
       <CraftSection />
+      <GoogleReviewsSection limit={9} />
       <CtaSection />
     </div>
   );

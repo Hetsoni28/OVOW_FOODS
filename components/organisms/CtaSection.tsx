@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { SectionLabel } from "@/components/molecules/SectionLabel";
 import { IconArrowRight } from "@/components/atoms/Icons";
 import { COMPANY_CONFIG } from "@/lib/config";
 import { fadeUp, stagger } from "@/lib/animations";
@@ -29,8 +28,7 @@ export function CtaSection() {
         variants={stagger}
       >
         <motion.div variants={fadeUp} className="lg:col-span-7">
-          <SectionLabel index="06" tone="dark">Parties &amp; events</SectionLabel>
-          <h2 className="mt-6 font-serif text-5xl leading-[0.98] tracking-[-0.02em] md:text-7xl xl:text-8xl">
+          <h2 className="font-serif text-5xl leading-[0.98] tracking-[-0.02em] md:text-7xl xl:text-8xl">
             Feeding a <em className="text-[#E9D9AE]">crowd?</em>
           </h2>
           <p className="mt-6 max-w-md text-[15px] leading-relaxed text-white/80 md:text-base">

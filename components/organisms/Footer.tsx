@@ -1,133 +1,200 @@
 import Link from "next/link";
-import { IconPhone, IconInstagram, IconFacebook, IconMapPin } from "@/components/atoms/Icons";
+import {
+  IconPhone, IconInstagram, IconFacebook, IconMapPin, IconMail, IconClock, IconArrowRight, IconNavigation,
+  IconLeaf, IconShieldCheck, IconChefHat,
+} from "@/components/atoms/Icons";
+import { IconSwaminarayan } from "@/components/atoms/Icons";
+import { WhatsAppIcon } from "@/components/atoms/WhatsAppIcon";
 import { Logo } from "@/components/atoms/Logo";
 import { COMPANY_CONFIG } from "@/lib/config";
 
+const ORDER_LINKS = [
+  { label: "Full menu", href: "/menu" },
+  { label: "Dum Matka Biryani", href: "/menu/dum-matka-biryani" },
+  { label: "Party & bulk orders", href: "/party-bulk-orders" },
+  { label: "Your orders", href: "/orders" },
+];
+
+const COMPANY_LINKS = [
+  { label: "About us", href: "/about" },
+  { label: "Reviews", href: "/reviews" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Contact", href: "/contact" },
+];
+
+const PROMISES = [
+  { icon: IconLeaf, text: "100% pure vegetarian" },
+  { icon: null, text: "Swaminarayan option" },
+  { icon: IconShieldCheck, text: "No preservatives" },
+  { icon: IconChefHat, text: "Freshly cooked daily" },
+];
+
+const WHATSAPP_URL = `https://wa.me/${COMPANY_CONFIG.whatsapp}?text=${encodeURIComponent("Hello OVOW FOODS! I'd like to place an order.")}`;
+const TEL = `tel:${COMPANY_CONFIG.phone.replace(/\s+/g, "")}`;
+
 export function Footer() {
+  const { value, count } = COMPANY_CONFIG.googleRating;
+
   return (
-    <footer className="bg-primary py-8 text-white text-center mt-auto">
-      <div className="container-x flex flex-col items-center">
-        
-        {/* Shop Info Bar */}
-        <div className="w-full max-w-6xl mb-8">
-          <div className="border border-tertiary py-4 px-4 md:px-8 flex flex-col md:flex-row items-center justify-between gap-4 md:gap-0">
-            
-            {/* Phone */}
-            <a href={`tel:${COMPANY_CONFIG.phone.replace(/\s+/g, '')}`} className="flex items-center gap-4 hover:opacity-80 transition-opacity">
-              <div className="w-12 h-12 shrink-0 border border-tertiary flex items-center justify-center text-tertiary">
-                <IconPhone size={24} className="fill-tertiary" />
-              </div>
-              <div className="flex flex-col text-left">
-                <span className="text-[#C9A24A] text-[10px] uppercase tracking-widest font-bold">Order Now</span>
-                <span className="text-white text-xl md:text-2xl font-bold tracking-wider">{COMPANY_CONFIG.phone}</span>
-              </div>
+    <footer className="mt-auto bg-[#123B2A] pb-24 text-white md:pb-0">
+      {/* ── Order strip ─────────────────────────────────────────────── */}
+      <div className="border-b border-white/10">
+        <div className="container-x flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between md:py-12">
+          <div>
+            <p className="font-serif text-3xl leading-tight md:text-4xl">
+              Hungry? <em className="text-[#E9D9AE]">Order in a few taps.</em>
+            </p>
+            <p className="mt-2 text-sm text-white/70">Delivery & takeaway from Ghatlodiya · Open daily till 4 am</p>
+          </div>
+          <div className="grid grid-cols-3 gap-2 md:flex md:gap-3">
+            <Link
+              href="/menu"
+              className="col-span-3 flex h-12 items-center justify-center gap-2 rounded-xl bg-[#C9A24A] px-6 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#0B2118] transition-colors hover:bg-[#F4EFE3] md:col-span-1"
+            >
+              Order now <IconArrowRight size={16} />
+            </Link>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="col-span-2 flex h-12 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 text-[13px] font-semibold text-[#0B2118] transition-opacity hover:opacity-90 md:col-span-1"
+            >
+              <WhatsAppIcon className="h-5 w-5" /> WhatsApp
             </a>
-
-            <div className="hidden md:block w-px h-12 bg-tertiary"></div>
-
-            {/* Instagram */}
-            <a href={COMPANY_CONFIG.instagram} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
-              <div className="w-10 h-10 shrink-0 bg-gradient-to-tr from-[#FFDC80] via-[#F56040] to-[#833AB4] flex items-center justify-center text-white p-2">
-                <IconInstagram size={24} />
-              </div>
-              <span className="text-white text-sm md:text-base font-medium">ovow foods</span>
+            <a
+              href={TEL}
+              aria-label={`Call ${COMPANY_CONFIG.phone}`}
+              className="flex h-12 items-center justify-center gap-2 rounded-xl border border-white/20 px-5 text-[13px] font-semibold transition-colors hover:border-white/50"
+            >
+              <IconPhone size={16} /> <span className="hidden md:inline">Call</span>
             </a>
+          </div>
+        </div>
+      </div>
 
-            <div className="hidden md:block w-px h-12 bg-tertiary"></div>
+      {/* ── Main grid ───────────────────────────────────────────────── */}
+      <div className="container-x grid gap-10 py-12 md:grid-cols-12 md:gap-8 md:py-16">
+        {/* Brand */}
+        <div className="md:col-span-4">
+          <Link href="/" className="inline-flex items-center gap-3" aria-label="OVOW FOODS — home">
+            <Logo className="h-12 w-12" />
+            <span className="font-serif text-2xl font-bold tracking-tight">OVOW FOODS</span>
+          </Link>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
+            A 100% pure veg premium cloud kitchen in Ahmedabad — fresh, hygienic food with ghar jaisa swaad.
+          </p>
 
-            {/* Facebook */}
-            <a href={COMPANY_CONFIG.facebook} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
-              <div className="w-10 h-10 shrink-0 bg-[#1877F2] flex items-center justify-center text-white">
-                <IconFacebook size={24} className="fill-white stroke-none" />
-              </div>
-              <span className="text-white text-sm md:text-base font-medium">ovow foods</span>
-            </a>
+          <a
+            href={COMPANY_CONFIG.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center gap-2.5 rounded-xl border border-white/15 px-3.5 py-2.5 text-sm transition-colors hover:border-white/40"
+          >
+            <span className="font-serif text-lg text-white">{value}</span>
+            <span aria-hidden="true" className="tracking-[0.08em] text-[#F4C542]">★★★★★</span>
+            <span className="text-xs text-white/70">{count} Google reviews</span>
+          </a>
 
-            <div className="hidden md:block w-px h-12 bg-tertiary"></div>
-
-            {/* Location */}
-            <a href={COMPANY_CONFIG.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:opacity-80 transition-opacity max-w-[250px] text-left">
-              <div className="text-tertiary shrink-0">
-                <IconMapPin size={32} className="fill-tertiary text-primary" />
-              </div>
-              <span className="text-white text-xs md:text-sm font-medium tracking-wide">
-                {COMPANY_CONFIG.address} <br/> <span className="text-tertiary font-bold">{COMPANY_CONFIG.hours}</span>
-              </span>
-            </a>
-
+          <div className="mt-5 flex gap-2">
+            {[
+              { href: COMPANY_CONFIG.instagram, label: "OVOW FOODS on Instagram", icon: <IconInstagram size={18} /> },
+              { href: COMPANY_CONFIG.facebook, label: "OVOW FOODS on Facebook", icon: <IconFacebook size={18} /> },
+              { href: COMPANY_CONFIG.mapsUrl, label: "OVOW FOODS on Google Maps", icon: <IconMapPin size={18} /> },
+            ].map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-[#C9A24A] hover:text-[#C9A24A]"
+              >
+                {s.icon}
+              </a>
+            ))}
           </div>
         </div>
 
-        <div className="mb-4 flex flex-col items-center gap-2">
-          <Logo className="h-12 w-12 md:h-14 md:w-14 mx-auto" />
-          <h2 className="font-serif text-2xl md:text-3xl font-bold tracking-tight">
-            OVOW FOODS
-          </h2>
-        </div>
-        <div className="flex flex-wrap justify-center gap-5 text-xs opacity-70 uppercase tracking-widest font-medium">
-          <Link href="/about" className="inline-block py-2 hover:text-[#C9A24A] hover:opacity-100 transition-colors">
-            About Us
-          </Link>
-          <Link href="/privacy-policy" className="inline-block py-2 hover:text-[#C9A24A] hover:opacity-100 transition-colors">
-            Privacy Policy
-          </Link>
-          <Link href="/terms-and-conditions" className="inline-block py-2 hover:text-[#C9A24A] hover:opacity-100 transition-colors">
-            Terms & Conditions
-          </Link>
-          <Link href="/contact" className="inline-block py-2 hover:text-[#C9A24A] hover:opacity-100 transition-colors">
-            Contact Us
-          </Link>
-        </div>
+        {/* Link columns */}
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 md:col-span-4">
+          {[
+            { title: "Order", links: ORDER_LINKS },
+            { title: "Company", links: COMPANY_LINKS },
+          ].map((col) => (
+            <div key={col.title}>
+              <h2 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#C9A24A]">{col.title}</h2>
+              <ul className="mt-4 space-y-1">
+                {col.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="inline-block py-1.5 text-[15px] text-white/80 transition-colors hover:text-white">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
 
-        <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 mt-6 w-full max-w-4xl mx-auto px-4">
-          <Link href="/menu" className="flex-1 min-w-[160px] bg-[#C9A24A] text-[#0B2118] px-5 py-3 text-xs font-bold tracking-widest uppercase hover:bg-[#1D5A40] hover:border-[#1D5A40] hover:text-[#C9A24A] transition-colors shadow-sm border border-[#C9A24A]">
-            Order Now
-          </Link>
-          <Link href="/menu" className="flex-1 min-w-[160px] bg-[#C9A24A] text-[#0B2118] px-5 py-3 text-xs font-bold tracking-widest uppercase hover:bg-[#1D5A40] hover:border-[#1D5A40] hover:text-[#C9A24A] transition-colors shadow-sm border border-[#C9A24A]">
-            Pre-Order Now
-          </Link>
-          <Link href="/party-bulk-orders" className="flex-1 min-w-[160px] bg-[#C9A24A] text-[#0B2118] px-5 py-3 text-xs font-bold tracking-widest uppercase hover:bg-[#1D5A40] hover:border-[#1D5A40] hover:text-[#C9A24A] transition-colors shadow-sm border border-[#C9A24A]">
-            Catering / Bulk Order
-          </Link>
+        {/* Kitchen info */}
+        <div className="md:col-span-4">
+          <h2 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#C9A24A]">The kitchen</h2>
+          <ul className="mt-4 space-y-4 text-[15px] text-white/80">
+            <li className="flex gap-3">
+              <IconMapPin size={18} className="mt-0.5 shrink-0 text-[#C9A24A]" />
+              <span>
+                {COMPANY_CONFIG.address}
+                <a href={COMPANY_CONFIG.directionsUrl} target="_blank" rel="noopener noreferrer" className="mt-1 flex items-center gap-1.5 py-1 text-sm font-semibold text-[#E9D9AE] hover:text-white">
+                  <IconNavigation size={14} /> Get directions
+                </a>
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <IconClock size={18} className="mt-0.5 shrink-0 text-[#C9A24A]" />
+              <span>Open daily · 11 am – 4 am<br /><span className="text-sm text-white/70">Delivery & takeaway</span></span>
+            </li>
+            <li className="flex gap-3">
+              <IconPhone size={18} className="mt-0.5 shrink-0 text-[#C9A24A]" />
+              <a href={TEL} className="py-0.5 hover:text-white">{COMPANY_CONFIG.phone}</a>
+            </li>
+            <li className="flex gap-3">
+              <IconMail size={18} className="mt-0.5 shrink-0 text-[#C9A24A]" />
+              <a href={`mailto:${COMPANY_CONFIG.email}`} className="py-0.5 hover:text-white">{COMPANY_CONFIG.email}</a>
+            </li>
+          </ul>
         </div>
+      </div>
 
-        {/* Developer Credit — Premium Bottom Bar */}
-        <div className="mt-8 w-full border-t border-white/[0.08]">
-          {/* Main Credit Bar */}
-          <div className="border-t border-white/[0.05] pt-5 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4 px-2">
-            
-            {/* Copyright */}
-            <p className="text-white/60 text-[10px] tracking-widest uppercase font-medium order-2 sm:order-1">
-              &copy; {new Date().getFullYear()} OVOW Foods. All rights reserved.
-            </p>
+      {/* ── Promises ────────────────────────────────────────────────── */}
+      <div className="border-t border-white/10">
+        <ul className="container-x grid grid-cols-2 gap-x-4 gap-y-3 py-6 md:flex md:justify-between">
+          {PROMISES.map((p) => (
+            <li key={p.text} className="flex items-center gap-2.5 text-[13px] text-white/80">
+              {p.icon ? <p.icon size={18} className="shrink-0 text-[#C9A24A]" /> : <IconSwaminarayan size={18} />}
+              {p.text}
+            </li>
+          ))}
+        </ul>
+      </div>
 
-            {/* Designer credit */}
+      {/* ── Bottom bar ──────────────────────────────────────────────── */}
+      <div className="border-t border-white/10 bg-[#0F3324]">
+        <div className="container-x flex flex-col gap-4 py-6 text-xs text-white/60 md:flex-row md:items-center md:justify-between">
+          <p>&copy; {new Date().getFullYear()} OVOW FOODS. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link href="/privacy-policy" className="py-1 hover:text-white">Privacy policy</Link>
+            <Link href="/terms-and-conditions" className="py-1 hover:text-white">Terms &amp; conditions</Link>
             <a
               href="https://www.hntech.in/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Designed and developed by HNTECH (opens in a new tab)"
-              className="group flex items-center gap-3 order-1 sm:order-2 py-1"
+              className="py-1 hover:text-white"
             >
-              <span className="flex flex-col text-left">
-                <span className="text-white/60 text-[9px] uppercase tracking-[0.25em] font-medium">
-                  Designed &amp; Developed by
-                </span>
-                <span className="text-[#C9A24A] group-hover:text-white transition-colors duration-300 text-xs font-bold uppercase tracking-[0.2em]">
-                  HNTECH
-                </span>
-              </span>
-              <svg
-                aria-hidden="true"
-                className="w-3 h-3 text-white/60 group-hover:text-[#C9A24A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300"
-                fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M7 7h10v10" />
-              </svg>
+              Designed &amp; developed by <span className="font-semibold text-[#C9A24A]">HNTECH</span>
             </a>
           </div>
         </div>
-
       </div>
     </footer>
   );

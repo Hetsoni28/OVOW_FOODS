@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { SectionLabel } from "@/components/molecules/SectionLabel";
 import { fadeUp, stagger } from "@/lib/animations";
 
 const PRINCIPLES = [
@@ -20,11 +19,9 @@ export function QuoteSection() {
         viewport={{ once: true, margin: "-80px" }}
         variants={stagger}
       >
-        <motion.div variants={fadeUp} className="lg:col-span-3">
-          <SectionLabel index="01" as="h2">Our belief</SectionLabel>
-        </motion.div>
+        <h2 className="sr-only">Our belief</h2>
 
-        <div className="lg:col-span-9">
+        <div className="lg:col-span-10 lg:col-start-2">
           <motion.blockquote variants={fadeUp} className="relative">
             <span aria-hidden="true" className="absolute -left-2 -top-10 font-serif text-[7rem] leading-none text-[#C9A24A]/35 md:-left-14 md:-top-12 md:text-[9rem]">
               &ldquo;

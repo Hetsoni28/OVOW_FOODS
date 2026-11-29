@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { LazyVideo } from "@/components/atoms/LazyVideo";
-import { SectionLabel } from "@/components/molecules/SectionLabel";
 import { IconArrowRight } from "@/components/atoms/Icons";
 import { fadeUp, stagger } from "@/lib/animations";
 
@@ -59,10 +58,7 @@ export function SignatureDishSection() {
           viewport={{ once: true, margin: "-80px" }}
           variants={stagger}
         >
-          <motion.div variants={fadeUp}>
-            <SectionLabel index="03" tone="dark">The signature</SectionLabel>
-          </motion.div>
-          <motion.h2 variants={fadeUp} className="mt-6 font-serif text-5xl leading-[0.98] tracking-[-0.02em] md:text-7xl">
+          <motion.h2 variants={fadeUp} className="font-serif text-5xl leading-[0.98] tracking-[-0.02em] md:text-7xl">
             Dum Matka <br />
             <em className="text-[#E9D9AE]">Biryani</em>
           </motion.h2>

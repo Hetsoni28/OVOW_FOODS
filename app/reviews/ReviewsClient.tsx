@@ -5,6 +5,7 @@ import { fadeUp, staggerFast } from "@/lib/animations";
 import { IconStar } from "@/components/atoms/Icons";
 import Link from "next/link";
 import { ReviewForm } from "@/components/organisms/ReviewForm";
+import { GoogleReviewsSection } from "@/components/organisms/GoogleReviewsSection";
 import { Button } from "@/components/atoms/Button";
 
 type Review = {
@@ -45,6 +46,7 @@ export function ReviewsClient({ reviews }: { reviews: Review[] }) {
 
         {/* Right Column: Reviews Grid */}
         <div className="lg:col-span-7">
+          <GoogleReviewsSection variant="page" />
           <motion.div 
             variants={staggerFast}
             initial="hidden"

@@ -8,6 +8,7 @@ import { InstallAppButton } from "@/components/atoms/InstallAppButton";
 import { LazyVideo } from "@/components/atoms/LazyVideo";
 import { IconArrowRight } from "@/components/atoms/Icons";
 import { EASE } from "@/lib/animations";
+import { COMPANY_CONFIG } from "@/lib/config";
 
 // Headline lines slide up from behind a mask on first load. Uses `animate`
 // (not whileInView) so it always runs, even on browsers where scroll
@@ -23,7 +24,7 @@ const fade = {
 
 const FACTS = [
   { k: "Open daily", v: "11 am – 4 am" },
-  { k: "Kitchen", v: "Ahmedabad" },
+  { k: "Delivery & takeaway", v: "Ghatlodiya, Ahmedabad" },
   { k: "100% vegetarian", v: "Swaminarayan style on request" },
 ];
 
@@ -99,6 +100,17 @@ export function HeroSection() {
                 <InstallAppButton />
               </div>
             </motion.div>
+
+            {/* Google rating — links to the real reviews on our Maps listing */}
+            <motion.a
+              initial="hidden" animate="visible" custom={3} variants={fade}
+              href={COMPANY_CONFIG.mapsUrl} target="_blank" rel="noopener noreferrer"
+              aria-label={`Rated ${COMPANY_CONFIG.googleRating.value} out of 5 on Google from ${COMPANY_CONFIG.googleRating.count} reviews (opens Google Maps)`}
+              className="mt-7 inline-flex items-center gap-2.5 text-sm text-white/80 hover:text-white"
+            >
+              <span aria-hidden="true" className="tracking-[0.1em] text-[#F4C542]">★★★★★</span>
+              <span><span className="font-semibold text-white">{COMPANY_CONFIG.googleRating.value}</span> on Google · {COMPANY_CONFIG.googleRating.count} reviews</span>
+            </motion.a>
           </div>
 
           {/* Facts column */}

@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { LazyVideo } from "@/components/atoms/LazyVideo";
-import { SectionLabel } from "@/components/molecules/SectionLabel";
 import { IconVolume2, IconVolumeX } from "@/components/atoms/Icons";
 
 const videos = [
@@ -44,8 +43,7 @@ export function VideoReelSection() {
         {/* Header */}
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <SectionLabel index="04" tone="dark">Behind the scenes</SectionLabel>
-            <h2 className="mt-6 font-serif text-5xl leading-[1] tracking-[-0.02em] md:text-7xl">
+            <h2 className="font-serif text-5xl leading-[1] tracking-[-0.02em] md:text-7xl">
               Watch the <em className="text-[#E9D9AE]">kitchen</em> at work
             </h2>
           </div>

@@ -4,7 +4,11 @@ import type { SeoFields } from "@/types";
 
 export const SITE_NAME = "OVOW FOODS";
 export const DEFAULT_DESCRIPTION =
-  "Premium 100% pure vegetarian cloud kitchen in Ahmedabad. Order Dum Matka Biryani, paneer specials, comfort meals and desserts — delivered fresh.";
+  "100% pure veg premium cloud kitchen in Ghatlodiya, Ahmedabad. Dum Matka Biryani, Paneer Makhmali, Dal Makhani — ghar jaisa swaad. Delivery & takeaway.";
+
+/** Full business description — kept identical to the Google Business Profile */
+export const BUSINESS_DESCRIPTION =
+  "OVOW FOODS is a 100% Pure Veg Premium Cloud Kitchen in Ahmedabad, serving fresh, authentic and hygienic food with ghar jaisa swaad. We specialise in Dum Matka Biryani, Dum Matka Paneer, Paneer Makhmali, Dal Makhani and delicious Punjabi & Indian vegetarian dishes. Every meal is freshly prepared with quality ingredients and no preservatives. We offer delivery and takeaway services from Ghatlodia, Ahmedabad. Corporate, party and catering orders are also welcome. Taste the WOW. Experience OVOW.";
 export const DEFAULT_OG_IMAGE = {
   url: "/og-image.jpg",
   width: 1200,
@@ -73,27 +77,29 @@ export function restaurantJsonLd() {
     "@type": "Restaurant",
     "@id": RESTAURANT_ID,
     name: SITE_NAME,
-    description: DEFAULT_DESCRIPTION,
+    description: BUSINESS_DESCRIPTION,
     url: SITE_URL,
     logo: absoluteUrl("/logo/ovow-foods-logo.png"),
     image: absoluteUrl(DEFAULT_OG_IMAGE.url),
     telephone: "+917567566214",
     email: COMPANY_CONFIG.email,
-    servesCuisine: ["Indian", "Vegetarian", "Gujarati", "Biryani"],
+    servesCuisine: ["Indian", "Vegetarian", "Punjabi", "Biryani"],
     priceRange: "₹₹",
     menu: absoluteUrl("/menu"),
     hasMenu: absoluteUrl("/menu"),
     acceptsReservations: false,
     address: {
       "@type": "PostalAddress",
+      streetAddress: COMPANY_CONFIG.streetAddress,
       addressLocality: "Ahmedabad",
       addressRegion: "Gujarat",
-      postalCode: "382481",
+      postalCode: COMPANY_CONFIG.postalCode,
       addressCountry: "IN",
     },
     geo: { "@type": "GeoCoordinates", latitude: COMPANY_CONFIG.geo.lat, longitude: COMPANY_CONFIG.geo.lng },
     hasMap: COMPANY_CONFIG.mapsUrl,
     areaServed: { "@type": "City", name: "Ahmedabad" },
+    hasDeliveryMethod: ["http://purl.org/goodrelations/v1#DeliveryModeOwnFleet", "http://purl.org/goodrelations/v1#DeliveryModePickUp"],
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
